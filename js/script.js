@@ -4,7 +4,6 @@ function iniciarSeletorIdiomas() {
     const seletorCustomizado = document.querySelector(".language-selector-custom");
 
     if (!seletorCustomizado) {
-        console.warn("Seletor de idiomas customizado não encontrado");
         return;
     }
 
@@ -166,8 +165,6 @@ function inicializarPagina() {
                 console.error("Função applyTranslation não encontrada");
             }
         });
-    } else {
-        console.error("Select de idioma não encontrado");
     }
 
     // --- RECUPERA O IDIOMA SALVO E APLICA A TRADUÇÃO ---
@@ -226,9 +223,11 @@ function verificarBandeiras() {
     });
 }
 
-// --- VERIFICA AS BANDEIRAS ---
+// --- VERIFICA AS BANDEIRAS (APENAS ONDE HÁ SELETOR DE IDIOMAS) ---
 window.addEventListener("load", function () {
-    setTimeout(verificarBandeiras, 500);
+    if (document.querySelector(".language-selector-custom")) {
+        setTimeout(verificarBandeiras, 500);
+    }
 });
 
 // --- DESTAQUE AUTOMÁTICO DO LINK DE NAVEGAÇÃO CONFORME A SEÇÃO VISÍVEL ---
@@ -266,11 +265,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // --- ENVIO DO FORMULÁRIO DE CONTATO VIA EMAILJS ---
 document.addEventListener("DOMContentLoaded", () => {
-    emailjs.init("Ky9cHPuZRfL3lS1jY");
-
     const formularioContato = document.getElementById("contact-form");
 
-    if (formularioContato) {
+    if (formularioContato && typeof emailjs !== "undefined") {
+        emailjs.init("Ky9cHPuZRfL3lS1jY");
+
         const areaStatus = document.getElementById("form-status");
 
         // --- FEEDBACK INLINE ---
@@ -843,138 +842,146 @@ document.addEventListener("DOMContentLoaded", () => {
     }, { passive: true });
 });
 
-// --- NAVBAR COMPACTA + BARRA DE PROGRESSO DE LEITURA ---
+// --- NAVBAR COMPACTA, PROFUNDÍMETRO E PARALLAX DAS CRIATURAS ---
 document.addEventListener("DOMContentLoaded", () => {
     const navbar = document.querySelector(".navbar");
-    const progresso = document.querySelector(".scroll-progress");
+    const valorProfundidade = document.getElementById("profundimetro-valor");
+    const zonaProfundidade = document.getElementById("profundimetro-zona");
+    const indicadorProfundidade = document.getElementById("profundimetro-indicador");
+    const zonas = Array.from(document.querySelectorAll("[data-profundidade]"));
+    const criaturas = document.querySelectorAll(".criatura[data-parallax]");
+    const reduzMovimento = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const profundidadeMaxima = zonas.reduce((maior, zona) => Math.max(maior, Number(zona.dataset.profundidade) || 0), 0);
     let agendado = false;
 
-    // --- COMPACTA A NAVBAR E ATUALIZA O PROGRESSO DA LEITURA ---
-    function atualizar() {
-        const topo = window.scrollY;
+    const nomesZonas = {
+        epipelagica: "Zona epipelágica",
+        mesopelagica: "Zona mesopelágica",
+        batipelagica: "Zona batipelágica",
+        abissal: "Zona abissal",
+        hadal: "Zona hadal",
+        sonar: "Sinal de sonar"
+    };
 
-        if (navbar) {
-            navbar.classList.toggle("scrolled", topo > 24);
+    // --- TRADUZ UMA CHAVE USANDO O DICIONÁRIO DO IDIOMA ATIVO ---
+    function traduzir(chave, padrao) {
+        const idioma = localStorage.getItem("preferredLanguage") || "pt-br";
+        const dicionario = (window.translations && window.translations[idioma]) || {};
+        return dicionario[chave] || padrao;
+    }
+
+    // --- FORMATA A PROFUNDIDADE (EX.: "−1.250 m" / "−1,250 m") ---
+    function formatarProfundidade(metros) {
+        const arredondado = Math.round(metros / 10) * 10;
+
+        if (arredondado <= 0) {
+            return "000 m";
         }
 
-        if (progresso) {
-            const alturaRolavel = document.documentElement.scrollHeight - window.innerHeight;
-            let razao;
+        const idioma = localStorage.getItem("preferredLanguage") === "en-us" ? "en-US" : "pt-BR";
+        return `−${arredondado.toLocaleString(idioma)} m`;
+    }
 
-            if (alturaRolavel > 0) {
-                razao = Math.min(topo / alturaRolavel, 1);
-            } else {
-                razao = 0;
+    // --- INTERPOLA A PROFUNDIDADE ENTRE AS SEÇÕES CONFORME A ROLAGEM ---
+    function calcularProfundidade() {
+        const referencia = window.scrollY + window.innerHeight * 0.35;
+        const topos = zonas.map(zona => zona.getBoundingClientRect().top + window.scrollY);
+        let indice = 0;
+
+        topos.forEach((topo, i) => {
+            if (referencia >= topo) {
+                indice = i;
+            }
+        });
+
+        const inicio = indice === 0 ? topos[0] + window.innerHeight * 0.35 : topos[indice];
+        const temProxima = indice + 1 < zonas.length;
+        const fim = temProxima ? topos[indice + 1] : document.documentElement.scrollHeight;
+        const fracao = Math.min(Math.max((referencia - inicio) / Math.max(fim - inicio, 1), 0), 1);
+        const p0 = Number(zonas[indice].dataset.profundidade) || 0;
+        const p1 = temProxima ? Number(zonas[indice + 1].dataset.profundidade) || p0 : p0;
+
+        return {
+            metros: p0 + (p1 - p0) * fracao,
+            zona: zonas[indice].dataset.zona
+        };
+    }
+
+    // --- ATUALIZA O PROFUNDÍMETRO E A ZONA ATUAL (USADA PELA NEVE MARINHA) ---
+    function atualizarProfundimetro() {
+        if (zonas.length === 0) {
+            return;
+        }
+
+        const { metros, zona } = calcularProfundidade();
+        document.body.dataset.zona = zona || "";
+
+        if (valorProfundidade) {
+            valorProfundidade.textContent = formatarProfundidade(metros);
+        }
+
+        if (zonaProfundidade) {
+            zonaProfundidade.textContent = traduzir(`gauge-zone-${zona}`, nomesZonas[zona] || "");
+        }
+
+        if (indicadorProfundidade && profundidadeMaxima > 0) {
+            indicadorProfundidade.style.top = `${Math.min(metros / profundidadeMaxima, 1) * 100}%`;
+        }
+    }
+
+    // --- PARALLAX LEVE (≤ 20px) NAS CRIATURAS ---
+    function atualizarParallax() {
+        if (reduzMovimento.matches) {
+            return;
+        }
+
+        const alturaJanela = window.innerHeight;
+
+        criaturas.forEach(criatura => {
+            const area = criatura.parentElement.getBoundingClientRect();
+
+            if (area.bottom < -200 || area.top > alturaJanela + 200) {
+                return;
             }
 
-            progresso.style.transform = `scaleX(${razao})`;
+            const distanciaCentro = area.top + area.height / 2 - alturaJanela / 2;
+            const fator = Number(criatura.dataset.parallax) || 0.04;
+            const deslocamento = Math.max(-20, Math.min(20, -distanciaCentro * fator));
+
+            criatura.style.setProperty("--parallax", `${deslocamento.toFixed(1)}px`);
+        });
+    }
+
+    function atualizar() {
+        if (navbar) {
+            navbar.classList.toggle("scrolled", window.scrollY > 24);
         }
+
+        atualizarProfundimetro();
+        atualizarParallax();
 
         agendado = false;
     }
 
     // --- LIMITA AS ATUALIZAÇÕES A UM QUADRO DE ANIMAÇÃO ---
-    window.addEventListener("scroll", () => {
+    function agendar() {
         if (!agendado) {
             agendado = true;
             window.requestAnimationFrame(atualizar);
         }
-    }, { passive: true });
+    }
+
+    window.addEventListener("scroll", agendar, { passive: true });
+    window.addEventListener("resize", agendar, { passive: true });
+
+    // --- REESCREVE O PROFUNDÍMETRO APÓS A TROCA DE IDIOMA ---
+    const seletorIdioma = document.getElementById("idiomaSite");
+    if (seletorIdioma) {
+        seletorIdioma.addEventListener("change", () => setTimeout(atualizarProfundimetro, 0));
+    }
 
     atualizar();
-});
-
-// --- CURSOR CUSTOMIZADO ---
-document.addEventListener("DOMContentLoaded", () => {
-    const ponto = document.querySelector(".cursor-dot");
-    const contorno = document.querySelector(".cursor-outline");
-
-    if (!ponto || !contorno || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-        return;
-    }
-
-    let destinoX = 0;
-    let destinoY = 0;
-    let atualX = 0;
-    let atualY = 0;
-
-    // --- ACOMPANHA O PONTEIRO COM O PONTO CENTRAL ---
-    document.addEventListener("mousemove", (e) => {
-        destinoX = e.clientX;
-        destinoY = e.clientY;
-
-        ponto.style.transform = `translate3d(${destinoX - 3.5}px, ${destinoY - 3.5}px, 0)`;
-        document.body.classList.add("cursor-active");
-    }, { passive: true });
-
-    // --- OCULTA O CURSOR AO SAIR DA JANELA ---
-    document.addEventListener("mouseleave", () => {
-        document.body.classList.remove("cursor-active");
-    });
-
-    // --- SUAVIZA O CONTORNO COM INTERPOLAÇÃO ---
-    function animar() {
-        atualX += (destinoX - atualX) * 0.18;
-        atualY += (destinoY - atualY) * 0.18;
-        contorno.style.transform = `translate3d(${atualX - 19}px, ${atualY - 19}px, 0)`;
-        window.requestAnimationFrame(animar);
-    }
-
-    animar();
-
-    // --- AMPLIA O CURSOR SOBRE ELEMENTOS INTERATIVOS ---
-    const interativos = "a, button, .project-card, .skill-card, .tool-card, .certification-card, .language-option, input, textarea, .current-language";
-
-    document.addEventListener("mouseover", (e) => {
-        if (e.target.closest(interativos)) {
-            document.body.classList.add("cursor-hover");
-        }
-    }, { passive: true });
-
-    document.addEventListener("mouseout", (e) => {
-        if (e.target.closest(interativos)) {
-            document.body.classList.remove("cursor-hover");
-        }
-    }, { passive: true });
-});
-
-// --- CONTAGEM ANIMADA DAS ESTATÍSTICAS ---
-document.addEventListener("DOMContentLoaded", () => {
-    const numeros = document.querySelectorAll(".stat h3[data-count]");
-
-    if (numeros.length === 0 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        return;
-    }
-
-    // --- INICIA A CONTAGEM QUANDO O NÚMERO APARECE NA TELA ---
-    const observador = new IntersectionObserver((entradas, obs) => {
-        entradas.forEach(entrada => {
-            if (!entrada.isIntersecting) {
-                return;
-            }
-
-            const elemento = entrada.target;
-            const alvo = Number(elemento.dataset.count) || 0;
-            const duracao = 1200;
-            const inicio = performance.now();
-
-            // --- INCREMENTA O NÚMERO COM DESACELERAÇÃO SUAVE ---
-            function passo(agora) {
-                const progresso = Math.min((agora - inicio) / duracao, 1);
-                const suavizado = 1 - Math.pow(1 - progresso, 3);
-                elemento.textContent = String(Math.round(alvo * suavizado));
-
-                if (progresso < 1) {
-                    window.requestAnimationFrame(passo);
-                }
-            }
-
-            window.requestAnimationFrame(passo);
-            obs.unobserve(elemento);
-        });
-    }, { threshold: 0.5 });
-
-    numeros.forEach(numero => observador.observe(numero));
+    setTimeout(atualizarProfundimetro, 250);
 });
 
 // --- APRISIONAMENTO DE FOCO NO MODAL ---
@@ -1011,205 +1018,6 @@ document.addEventListener("DOMContentLoaded", () => {
             primeiro.focus();
         }
     });
-});
-
-// --- ANIMAÇÃO DE CÓDIGO INTERATIVA ---
-document.addEventListener("DOMContentLoaded", () => {
-    const janela = document.getElementById("codeAnimation");
-    const corpo = document.getElementById("codeAnimationBody");
-
-    if (!janela || !corpo) {
-        return;
-    }
-
-    const linhas = [
-        [{ texto: "public class", classe: "code-keyword" }, { texto: " DevLucasaf {" }],
-        [{ texto: "  " }, { texto: "public static void", classe: "code-keyword" }, { texto: " main() {" }],
-        [{ texto: "    " }, { texto: "System.out.println('Hello World!');", classe: "code-function" }],
-        [{ texto: "  }" }],
-        [{ texto: "}" }],
-    ];
-
-    const reduzMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let execucaoAtual = 0;
-
-    function renderizarEstatico() {
-        corpo.innerHTML = "";
-        linhas.forEach(segmentos => {
-            const linha = document.createElement("div");
-            linha.className = "code-line";
-            segmentos.forEach(segmento => {
-                const span = document.createElement("span");
-                if (segmento.classe) {
-                    span.className = segmento.classe;
-                }
-                span.textContent = segmento.texto;
-                linha.appendChild(span);
-            });
-            corpo.appendChild(linha);
-        });
-    }
-
-    function pausa(ms) {
-        return new Promise(resolve => setTimeout(resolve, ms));
-    }
-
-    async function digitar(minhaExecucao) {
-        corpo.innerHTML = "";
-
-        for (const segmentos of linhas) {
-            if (minhaExecucao !== execucaoAtual) {
-                return;
-            }
-
-            const linha = document.createElement("div");
-            linha.className = "code-line";
-            corpo.appendChild(linha);
-
-            const cursor = document.createElement("span");
-            cursor.className = "code-cursor";
-            linha.appendChild(cursor);
-
-            for (const segmento of segmentos) {
-                const span = document.createElement("span");
-                if (segmento.classe) {
-                    span.className = segmento.classe;
-                }
-                linha.insertBefore(span, cursor);
-
-                for (const caractere of segmento.texto) {
-                    if (minhaExecucao !== execucaoAtual) {
-                        return;
-                    }
-                    span.textContent += caractere;
-                    await pausa(22 + Math.random() * 28);
-                }
-            }
-
-            cursor.remove();
-            await pausa(120);
-        }
-
-        const ultimaLinha = corpo.lastElementChild;
-        if (ultimaLinha) {
-            const cursorFinal = document.createElement("span");
-            cursorFinal.className = "code-cursor";
-            ultimaLinha.appendChild(cursorFinal);
-        }
-
-        await pausa(2400);
-        if (minhaExecucao !== execucaoAtual) {
-            return;
-        }
-
-        digitar(execucaoAtual);
-    }
-
-    function iniciarAnimacao() {
-        if (reduzMovimento) {
-            renderizarEstatico();
-            return;
-        }
-
-        execucaoAtual += 1;
-        digitar(execucaoAtual);
-    }
-
-    if (reduzMovimento) {
-        renderizarEstatico();
-    } else {
-        const observador = new IntersectionObserver((entradas, obs) => {
-            entradas.forEach(entrada => {
-                if (entrada.isIntersecting) {
-                    iniciarAnimacao();
-                    obs.unobserve(entrada.target);
-                }
-            });
-        }, { threshold: 0.3 });
-
-        observador.observe(janela);
-
-        // --- TERMINAL ACOMPANHA O MOUSE ---
-        const limitar = (valor, min, max) => Math.min(max, Math.max(min, valor));
-        const estado = { rotX: 0, rotY: 0, escala: 1, brilho: 0, mx: 50, my: 50, bx: 0, by: 0 };
-        const alvo = { rotX: 0, rotY: 0, escala: 1, brilho: 0, mx: 50, my: 50, bx: 0, by: 0 };
-        let rodando = false;
-
-        function quadro() {
-            let ativo = false;
-
-            for (const chave in estado) {
-                const fator = chave === "mx" || chave === "my" ? 0.25 : 0.14;
-                estado[chave] += (alvo[chave] - estado[chave]) * fator;
-                if (Math.abs(alvo[chave] - estado[chave]) > 0.01) {
-                    ativo = true;
-                }
-            }
-
-            janela.style.setProperty("--rot-x", estado.rotX.toFixed(2) + "deg");
-            janela.style.setProperty("--rot-y", estado.rotY.toFixed(2) + "deg");
-            janela.style.setProperty("--escala", estado.escala.toFixed(3));
-            janela.style.setProperty("--brilho", estado.brilho.toFixed(3));
-            janela.style.setProperty("--mx", estado.mx.toFixed(1) + "%");
-            janela.style.setProperty("--my", estado.my.toFixed(1) + "%");
-            janela.style.setProperty("--body-x", estado.bx.toFixed(2) + "px");
-            janela.style.setProperty("--body-y", estado.by.toFixed(2) + "px");
-
-            if (ativo) {
-                requestAnimationFrame(quadro);
-            } else {
-                rodando = false;
-            }
-        }
-
-        function animar() {
-            if (!rodando) {
-                rodando = true;
-                requestAnimationFrame(quadro);
-            }
-        }
-
-        janela.addEventListener("pointermove", (e) => {
-            if (e.pointerType === "touch") {
-                return;
-            }
-
-            const caixa = janela.getBoundingClientRect();
-            const x = limitar((e.clientX - caixa.left) / caixa.width, 0, 1);
-            const y = limitar((e.clientY - caixa.top) / caixa.height, 0, 1);
-
-            alvo.rotY = (x - 0.5) * 16;
-            alvo.rotX = (0.5 - y) * 12;
-            alvo.escala = 1.03;
-            alvo.brilho = 0.22;
-            alvo.mx = x * 100;
-            alvo.my = y * 100;
-            alvo.bx = (x - 0.5) * 8;
-            alvo.by = (y - 0.5) * 6;
-
-            janela.classList.add("is-tracking");
-            animar();
-        });
-
-        janela.addEventListener("pointerleave", () => {
-            Object.assign(alvo, { rotX: 0, rotY: 0, escala: 1, brilho: 0, bx: 0, by: 0 });
-            janela.classList.remove("is-tracking");
-            animar();
-        });
-
-        // --- REINICIA A DIGITAÇÃO AO CLICAR/TOCAR NA JANELA ---
-        const reiniciar = () => {
-            iniciarAnimacao();
-        };
-
-        janela.addEventListener("click", reiniciar);
-        janela.addEventListener("keydown", (e) => {
-            if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                reiniciar();
-            }
-        });
-    }
 });
 
 // --- INICIALIZAÇÃO DA SEÇÃO MINHA TRAJETÓRIA ---

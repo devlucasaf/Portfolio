@@ -4,13 +4,13 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="color-scheme" content="dark light" />
-        <meta name="theme-color" content="#08070D" />
+        <meta name="theme-color" content="#0A2A40" />
         <meta name="description" content="Portfólio de Lucas Freitas — desenvolvedor back-end (Java, C#, JavaScript, Python, Ruby e SQL). Projetos, certificações e formas de contato." />
         <meta name="author" content="Lucas Freitas" />
 
         <meta property="og:type" content="website" />
         <meta property="og:title" content="Portfólio - Lucas Freitas" />
-        <meta property="og:description" content="Desenvolvedor Back-End | Java | C# | JavaScript | Python | Ruby | SQL" />
+        <meta property="og:description" content="Desenvolvedor Back-End · Java · C# · JavaScript · Python · Ruby · SQL" />
         <meta property="og:image" content="assets/imgs/lucas-freitas-foto.jpeg" />
 
         <title>Portfólio - Lucas</title>
@@ -18,7 +18,7 @@
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;500&family=Instrument+Serif&display=swap" rel="stylesheet" />
 
         <link rel="stylesheet" href="css/global.css" />
         <link rel="stylesheet" href="css/layout.css" />
@@ -30,38 +30,21 @@
     <body>
         <a href="#home-section" class="skip-link" data-key="skip-to-content">Ir para o conteúdo</a>
 
-        <div class="scroll-progress" aria-hidden="true"></div>
-        <div class="cursor-dot" aria-hidden="true"></div>
-        <div class="cursor-outline" aria-hidden="true"></div>
-
-        <div class="background-animated" aria-hidden="true">
-            <div class="bg-layer bg-gradient"></div>
-
-            <div class="bg-layer bg-stars"></div>
-
-            <div class="bg-layer bg-particles">
-                <div class="particle" data-speed="0.2"></div>
-                <div class="particle" data-speed="0.5"></div>
-                <div class="particle" data-speed="0.8"></div>
-                <div class="particle" data-speed="0.3"></div>
-                <div class="particle" data-speed="0.6"></div>
-                <div class="particle" data-speed="0.9"></div>
-                <div class="particle" data-speed="0.4"></div>
-                <div class="particle" data-speed="0.7"></div>
+        <div class="profundimetro" aria-hidden="true">
+            <span class="profundimetro-zona" id="profundimetro-zona">Zona epipelágica</span>
+            <div class="profundimetro-trilho">
+                <span class="profundimetro-indicador" id="profundimetro-indicador"></span>
             </div>
-
-            <div class="bg-layer bg-shooting">
-                <span class="shooting-star"></span>
-                <span class="shooting-star"></span>
-                <span class="shooting-star"></span>
-            </div>
+            <span class="profundimetro-valor" id="profundimetro-valor">000 m</span>
         </div>
+
+        <div class="neve-marinha" aria-hidden="true"></div>
 
         <header>
             <nav class="navbar" aria-label="Navegação principal">
                 <a class="nav-brand" href="#home-section" aria-label="Lucas — início">
-                    <span class="logo" aria-hidden="true">L</span>
-                    <span class="logo-text">Lucas</span>
+                    <span class="logo" aria-hidden="true">LF/</span>
+                    <span class="logo-text">Lucas Freitas</span>
                 </a>
 
                 <ul class="nav-menu" id="nav-menu">
@@ -82,8 +65,8 @@
                                     src="./assets/flags/br_flag.png" 
                                     alt="" 
                                     class="flag-img" 
-                                    width="22" 
-                                    height="22" 
+                                    width="16" 
+                                    height="16" 
                                 />
                                 <span class="language-text">Português</span>
                                 <i class="fas fa-chevron-down" aria-hidden="true"></i>
@@ -91,23 +74,11 @@
 
                             <div class="language-dropdown" role="listbox" aria-label="Idiomas disponíveis">
                                 <div class="language-option" data-value="pt-br" role="option" aria-selected="true" tabindex="0">
-                                    <img 
-                                        src="./assets/flags/br_flag.png" 
-                                        alt="" 
-                                        class="flag-img" 
-                                        width="22" 
-                                        height="22" 
-                                    />
+                                    <img src="./assets/flags/br_flag.png" alt="" class="flag-img" width="16" height="16" />
                                     <span class="language-text">Português (BR)</span>
                                 </div>
                                 <div class="language-option" data-value="en-us" role="option" aria-selected="false" tabindex="0">
-                                    <img 
-                                        src="./assets/flags/us_flag.png" 
-                                        alt="" 
-                                        class="flag-img" 
-                                        width="22" 
-                                        height="22" 
-                                    />
+                                    <img src="./assets/flags/us_flag.png" alt="" class="flag-img" width="16" height="16" />
                                     <span class="language-text">English (US)</span>
                                 </div>
                             </div>
@@ -131,52 +102,86 @@
         </header>
 
         <main>
-            <section id="home-section" class="hero reveal">
-                <div class="hero-content">
+            <section id="home-section" class="hero zona reveal" data-profundidade="0" data-zona="epipelagica">
+                <div class="raios" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
+
+                <div class="criatura criatura-baleia" data-parallax="0.04" aria-hidden="true">
+                    <svg viewBox="0 0 1000 400" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                        <path class="silhueta" d="M190,134 q15.2,-12.5 34.5,-16 q15.2,-12.5 34.5,-16 q15.2,-12.5 34.5,-16 q15.2,-12.5 34.5,-16 q15.2,-12.5 34.5,-16 q15.2,-12.5 34.5,-16 q15.2,-12.5 34.5,-16 q15.2,-12.5 34.5,-16 C476,2 484,10 474,18 C400,60 310,108 256,128 Z" />
+                        <path class="silhueta" d="M190,266 q15.2,12.5 34.5,16 q15.2,12.5 34.5,16 q15.2,12.5 34.5,16 q15.2,12.5 34.5,16 q15.2,12.5 34.5,16 q15.2,12.5 34.5,16 q15.2,12.5 34.5,16 q15.2,12.5 34.5,16 C476,398 484,390 474,382 C400,340 310,292 256,272 Z" />
+                        <path class="silhueta" d="M772,194 C800,170 828,110 852,58 q6.5,11.5 5,23 q6.5,11.5 5,23 q6.5,11.5 5,23 q6.5,11.5 5,23 q6.5,11.5 5,23 q6.5,11.5 5,23 L876,200 L882,204 q1.5,11.5 -5,23 q1.5,11.5 -5,23 q1.5,11.5 -5,23 q1.5,11.5 -5,23 q1.5,11.5 -5,23 q1.5,11.5 -5,23 C828,290 800,230 772,206 Z" />
+                        <path class="silhueta" d="M40,200 C40,168 72,146 122,138 C210,124 300,124 385,131 C490,140 610,166 700,186 C735,193 755,195 772,195 L772,205 C755,205 735,207 700,214 C610,234 490,260 385,269 C300,276 210,276 122,262 C72,254 40,232 40,200 Z" />
+                        <path d="M102,159.2 C160,149.6 280,154.4 410,183.2" />
+                        <path d="M99,169.4 C160,162.2 280,165.8 410,187.4" />
+                        <path d="M96,179.6 C160,174.8 280,177.2 410,191.6" />
+                        <path d="M93,189.8 C160,187.4 280,188.6 410,195.8" />
+                        <path d="M90,200 C160,200 280,200 410,200" />
+                        <path d="M93,210.2 C160,212.6 280,211.4 410,204.2" />
+                        <path d="M96,220.4 C160,225.2 280,222.8 410,208.4" />
+                        <path d="M99,230.6 C160,237.8 280,234.2 410,212.6" />
+                        <path d="M102,240.8 C160,250.4 280,245.6 410,216.8" />
+                        <circle cx="62" cy="186" r="2.2" />
+                        <circle cx="58" cy="200" r="2.2" />
+                        <circle cx="62" cy="214" r="2.2" />
+                        <circle cx="74" cy="174" r="1.8" />
+                        <circle cx="74" cy="226" r="1.8" />
+                        <circle cx="50" cy="193" r="1.6" />
+                        <circle cx="50" cy="207" r="1.6" />
+                        <path d="M548,199 C556,200 564,201 572,200" />
+                        <path d="M612,198 C624,200 636,201 648,200" />
+                        <path d="M664,199 c4,1 8,1 12,0" />
+                    </svg>
+                </div>
+
+                <div class="container hero-content">
+                    <p class="marcador-profundidade">
+                        <span data-key="depth-hero">000 m — Zona epipelágica</span>
+                        <span class="hero-status" data-key="hero-badge">Aberto a oportunidades</span>
+                    </p>
+
                     <div class="hero-text">
-                        <p class="hero-badge" data-key="hero-badge">Aberto a oportunidades</p>
-                        <h1 class="hero-title" data-key="welcome" data-i18n-html>
-                            <span class="gradient-text">Bem-vindo</span> ao meu portfólio
-                        </h1>
+                        <h1 class="hero-title" data-key="hero-title">Lucas Freitas — desenvolvo sistemas back-end.</h1>
                         <p class="hero-subtitle" data-key="hero-subtitle">
-                            Desenvolvedor Back-End | Java | C# | JavaScript | Python | Ruby | SQL
+                            Desenvolvedor Back-End · Java · C# · JavaScript · Python · Ruby · SQL
                         </p>
                         <div class="hero-cta">
                             <a href="#projects-section" class="btn btn-primary" data-key="view-projects">Ver Projetos</a>
                             <a href="#contact-section" class="btn btn-secondary" data-key="contact-me">Contate-me</a>
                             <a href="assets/documents/curriculo-lucas-freitas.pdf" download class="btn btn-tertiary">
-                                <i class="fas fa-file-pdf" aria-hidden="true"></i>
                                 <span data-key="download-resume">Baixar currículo</span>
+                                <span class="seta" aria-hidden="true">↓</span>
                             </a>
                         </div>
                     </div>
-                    <div class="hero-visual">
-                        <div class="code-animation" id="codeAnimation" tabindex="0" role="button" aria-label="DevLucasaf.java — clique para reiniciar a animação de código">
-                            <span class="code-window-filename">DevLucasaf.java</span>
-                            <div class="code-body" id="codeAnimationBody">
-                                <noscript><div class="code-line"><span class="code-keyword">public class</span> DevLucasaf {</div>
-                                <div class="code-line">&nbsp;&nbsp;<span class="code-keyword">public static void</span> main() {</div>
-                                <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-function">System.out.println("Hello World!");</span></div>
-                                <div class="code-line">&nbsp;&nbsp;}</div>
-                                <div class="code-line">}</div></noscript>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="scroll-indicator" aria-hidden="true">
-                    <div class="mouse">
-                        <div class="wheel"></div>
-                    </div>
-                    <p data-key="scroll-down">Role para baixo</p>
                 </div>
             </section>
 
-            <!-- --- ABOUT --- -->
-            <section id="about-section" class="section about reveal">
+            <section id="about-section" class="section about zona reveal" data-profundidade="200" data-zona="mesopelagica">
+                <div class="criatura criatura-tubarao" data-parallax="0.05" aria-hidden="true">
+                    <svg viewBox="0 0 800 300" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                        <path d="M12,150 C40,136 100,120 180,113 C250,107 300,104 335,104 C345,82 358,58 372,42 C377,37 384,39 384,46 C385,70 392,92 410,107 C480,114 550,124 600,130 C604,124 608,118 614,114 C614,122 616,128 622,133 C632,136 640,138 650,140 C690,128 740,90 788,42 C793,37 798,42 794,48 C770,92 745,128 712,150 C735,166 752,186 762,206 C764,213 757,214 752,208 C732,188 700,170 652,162 C640,163 630,165 620,166 C624,174 628,180 630,188 C618,182 606,174 596,170 C560,176 530,181 500,184 C504,192 506,200 510,208 C496,202 484,194 474,188 C400,192 300,196 220,190 C150,184 60,168 12,150 Z" />
+                        <path d="M168,182 C200,206 245,246 305,282 C311,286 307,291 300,288 C262,268 228,236 205,190" />
+                        <circle cx="72" cy="140" r="5" />
+                        <circle cx="72" cy="140" r="1.6" fill="currentColor" />
+                        <path d="M122,132 C119,145 119,158 122,170" />
+                        <path d="M132,131 C129,144 129,158 132,171" />
+                        <path d="M142,130 C139,144 139,158 142,172" />
+                        <path d="M152,130 C149,144 149,158 152,172" />
+                        <path d="M162,131 C159,144 160,158 163,171" />
+                        <path d="M44,162 C62,170 84,172 104,168" />
+                        <path d="M34,146 c4,-2 8,-2 12,0" />
+                        <path class="tracejado" d="M100,146 C260,140 460,144 650,150" />
+                    </svg>
+                </div>
+
                 <div class="container">
-                    <p class="section-eyebrow" data-key="eyebrow-about">Quem sou eu</p>
-                    <h2 class="section-title" data-key="about-title" data-i18n-html>Sobre <span class="highlight">Mim</span></h2>
+                    <div class="secao-cabecalho">
+                        <p class="marcador-profundidade"><span data-key="depth-about">−200 m — Zona mesopelágica</span></p>
+                        <p class="section-eyebrow" data-key="eyebrow-about">Quem sou eu</p>
+                    </div>
+                    <h2 class="section-title" data-key="about-title">Sobre mim</h2>
 
                     <div class="about-content">
                         <div class="about-text">
@@ -184,7 +189,7 @@
                                 Estudante de Ciência da Computação apaixonado por desenvolvimento de software back-end. Tenho experiência com linguagens como Java, C#, JavaScript, Python e Ruby, além de conhecimentos em HTML, CSS e SQL.
                             </p>
                             <p data-key="about-text-2">
-                                Atualmente sou estagiário na área de desenvolvimento de software, onde eu estou estagiano na Caesb.
+                                Atualmente sou estagiário na área de desenvolvimento de software, onde eu estou estagiando na Caesb.
                             </p>
 
                             <div class="about-data">
@@ -206,64 +211,48 @@
                                 </div>
                             </div>
 
-                            <div class="about-stats stagger">
+                            <div class="about-stats">
                                 <div class="stat">
-                                    <h3 data-count="8">8</h3>
+                                    <h3>8</h3>
                                     <p data-key="projects-completed">Projetos Concluídos</p>
                                 </div>
                                 <div class="stat">
-                                    <h3 data-count="4">4</h3>
+                                    <h3>6</h3>
                                     <p data-key="languages">Linguagens Dominadas</p>
                                 </div>
                                 <div class="stat">
-                                    <h3 data-count="4">4</h3>
+                                    <h3>4</h3>
                                     <p data-key="courses">Cursos em Andamento</p>
                                 </div>
                             </div>
                         </div>
-                        <div class="about-image">
+
+                        <figure class="about-image">
                             <div class="photo-fix">
-                                <div class="photo-backdrop" aria-hidden="true"></div>
                                 <div class="photo-clip">
-                                    <img 
-                                        src="assets/imgs/lucas-freitas-foto.jpeg" 
-                                        alt="Retrato de Lucas Freitas, desenvolvedor back-end" 
-                                        class="real-photo" 
-                                        width="340" 
-                                        height="340" 
-                                    />
+                                    <img src="assets/imgs/lucas-freitas-foto.jpeg" alt="Retrato de Lucas Freitas, desenvolvedor back-end" class="real-photo" width="340" height="340" />
                                 </div>
-                                <div class="photo-aura" aria-hidden="true"></div>
                             </div>
-                        </div>
+                            <figcaption class="photo-legenda" data-key="photo-caption">fig. 01 — Lucas Freitas, Brasília (DF)</figcaption>
+                        </figure>
                     </div>
                 </div>
             </section>
 
-            <!-- --- TRAJECTORY --- -->
-            <section id="trajectory-section" class="section trajectory reveal">
+            <section id="trajectory-section" class="section trajectory zona reveal" data-profundidade="1000" data-zona="batipelagica">
                 <div class="container">
-                    <p class="section-eyebrow" data-key="eyebrow-trajectory">Minha Jornada</p>
-                    <h2 class="section-title" data-key="trajectory-title" data-i18n-html>Minha <span class="highlight">Trajetória</span></h2>
+                    <div class="secao-cabecalho">
+                        <p class="marcador-profundidade"><span data-key="depth-trajectory">−1.000 m — Zona batipelágica</span></p>
+                        <p class="section-eyebrow" data-key="eyebrow-trajectory">Minha Jornada</p>
+                    </div>
+                    <h2 class="section-title" data-key="trajectory-title">Minha trajetória</h2>
 
                     <div class="timeline-controls">
                         <div class="timeline-filters" role="tablist" aria-label="Filtrar marcos da trajetória">
-                            <button type="button" class="timeline-filter-btn active" data-filter="all" role="tab" aria-selected="true" data-key="timeline-filter-all">
-                                <i class="fas fa-layer-group" aria-hidden="true"></i>
-                                <span>Todos os Marcos</span>
-                            </button>
-                            <button type="button" class="timeline-filter-btn" data-filter="education" role="tab" aria-selected="false" data-key="timeline-filter-edu">
-                                <i class="fas fa-graduation-cap" aria-hidden="true"></i>
-                                <span>Educação</span>
-                            </button>
-                            <button type="button" class="timeline-filter-btn" data-filter="certifications" role="tab" aria-selected="false" data-key="timeline-filter-cert">
-                                <i class="fas fa-certificate" aria-hidden="true"></i>
-                                <span>Certificações & Cursos</span>
-                            </button>
-                            <button type="button" class="timeline-filter-btn" data-filter="career" role="tab" aria-selected="false" data-key="timeline-filter-career">
-                                <i class="fas fa-briefcase" aria-hidden="true"></i>
-                                <span>Experiência / Estágio</span>
-                            </button>
+                            <button type="button" class="timeline-filter-btn active" data-filter="all" role="tab" aria-selected="true" data-key="timeline-filter-all">Todos os Marcos</button>
+                            <button type="button" class="timeline-filter-btn" data-filter="education" role="tab" aria-selected="false" data-key="timeline-filter-edu">Educação</button>
+                            <button type="button" class="timeline-filter-btn" data-filter="certifications" role="tab" aria-selected="false" data-key="timeline-filter-cert">Certificações &amp; Cursos</button>
+                            <button type="button" class="timeline-filter-btn" data-filter="career" role="tab" aria-selected="false" data-key="timeline-filter-career">Experiência / Estágio</button>
                         </div>
 
                         <div class="timeline-scrubber" aria-label="Navegação rápida pelos marcos">
@@ -288,7 +277,7 @@
                             </button>
                             <span class="scrubber-divider" aria-hidden="true"></span>
                             <button type="button" class="scrubber-item active" data-target="milestone-set2025" aria-label="Ir para Setembro de 2025 (Estágio CAESB)">
-                                <span class="scrubber-dot pulse"></span>
+                                <span class="scrubber-dot"></span>
                                 <span class="scrubber-label">Set/2025 ★</span>
                             </button>
                             <span class="scrubber-divider" aria-hidden="true"></span>
@@ -300,29 +289,59 @@
                     </div>
 
                     <div class="timeline-tree">
+                        <div class="criatura criatura-lula" data-parallax="0.03" aria-hidden="true">
+                            <svg class="lula-corpo" viewBox="0 0 640 220" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                                <path d="M14,110 C40,100 120,86 200,80 C260,76 310,76 332,80 L334,140 C310,144 260,144 200,140 C120,134 40,120 14,110 Z" />
+                                <path d="M96,97 C76,82 46,72 22,80 C15,90 13,100 15,108" />
+                                <path d="M96,123 C76,138 46,148 22,140 C15,130 13,120 15,112" />
+                                <path class="tracejado" d="M30,110 C120,108 240,108 326,110" />
+                                <path d="M332,80 q4,6 0,12 q4,6 0,12 q4,6 0,12 q4,6 0,12 q4,6 0,12" />
+                                <path d="M334,86 C352,82 374,84 392,92 C404,98 410,104 412,110 C410,116 404,122 392,128 C374,136 352,138 334,134" />
+                                <circle cx="364" cy="106" r="12" />
+                                <circle cx="364" cy="106" r="5" />
+                                <path d="M348,100 C356,90 372,90 380,98" />
+                                <path d="M338,132 C346,146 362,150 374,142" />
+                                <path d="M406,95 C440,70 480,46 540,28" />
+                                <path d="M408,99 C462,80 524,66 596,52" />
+                                <path d="M410,103 C470,92 534,86 608,78" />
+                                <path d="M412,106 C478,102 544,100 616,96" />
+                                <path d="M412,114 C476,120 544,126 612,130" />
+                                <path d="M411,118 C468,132 528,146 600,156" />
+                                <path d="M409,122 C458,142 506,162 570,182" />
+                                <path d="M406,126 C440,152 478,178 528,204" />
+                                <path class="ventosas" d="M420,103 C482,99 546,97 612,93" />
+                                <path class="ventosas" d="M420,117 C480,123 546,129 608,133" />
+                                <path d="M412,110 C470,110 540,112 640,112" />
+                                <path d="M408,124 C428,160 448,190 470,206 C478,212 490,216 502,218 C496,212 484,206 474,202" />
+                            </svg>
+                            <div class="lula-tentaculo">
+                                <svg viewBox="0 0 54 1000" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" focusable="false">
+                                    <path d="M0,2 C28,2 50,14 50,60 C50,260 46,460 50,660 C53,820 48,910 50,996" />
+                                </svg>
+                                <svg class="lula-clava" viewBox="0 0 16 70" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" focusable="false">
+                                    <path d="M8,0 C8,10 4,18 3,32 C2,46 5,58 8,68 C11,58 14,46 13,32 C12,18 8,10 8,0 Z" />
+                                    <path class="ventosas" d="M8,22 L8,62" />
+                                </svg>
+                            </div>
+                        </div>
+
                         <div class="timeline-spine" aria-hidden="true">
                             <div class="timeline-spine-fill"></div>
                         </div>
 
                         <!-- Marco 1: Dezembro de 2023 -->
                         <div class="timeline-item" id="milestone-dez2023" data-category="education">
-                            <div class="timeline-node" aria-hidden="true">
-                                <i class="fas fa-graduation-cap"></i>
-                                <span class="node-ripple"></span>
+                            <div class="timeline-meta">
+                                <span class="timeline-depth" data-key="depth-m1">−1.000 m</span>
+                                <span class="timeline-date" data-key="time-dez2023">Dezembro de 2023</span>
                             </div>
+                            <div class="timeline-node" aria-hidden="true"></div>
                             <div class="timeline-card">
                                 <div class="timeline-card-header">
-                                    <div class="timeline-date-badge">
-                                        <i class="far fa-calendar-alt" aria-hidden="true"></i>
-                                        <span data-key="time-dez2023">Dezembro de 2023</span>
-                                    </div>
                                     <span class="timeline-category-tag tag-education" data-key="cat-education">Educação</span>
                                 </div>
                                 <h3 class="timeline-title" data-key="milestone-1-title">Finalização do Ensino Médio</h3>
-                                <p class="timeline-institution">
-                                    <i class="fas fa-school" aria-hidden="true"></i>
-                                    <span data-key="milestone-1-inst">Educação Básica Concluída — Brasília, DF</span>
-                                </p>
+                                <p class="timeline-institution" data-key="milestone-1-inst">Educação Básica Concluída — Brasília, DF</p>
                                 <p class="timeline-desc" data-key="milestone-1-desc">
                                     Conclusão do ciclo da educação básica com forte dedicação e afinidade pelas áreas de exatas e raciocínio lógico, decidindo direcionar a carreira profissional para a tecnologia e o desenvolvimento de software.
                                 </p>
@@ -332,8 +351,8 @@
                                     <span class="timeline-pill">Foco em TI</span>
                                 </div>
                                 <button type="button" class="timeline-expand-btn" aria-expanded="false">
+                                    <span class="expand-sinal" aria-hidden="true"></span>
                                     <span class="btn-text" data-key="btn-view-details">Ver detalhes</span>
-                                    <i class="fas fa-chevron-down" aria-hidden="true"></i>
                                 </button>
                                 <div class="timeline-details" hidden>
                                     <ul class="timeline-highlights">
@@ -347,23 +366,17 @@
 
                         <!-- Marco 2: Fevereiro de 2024 -->
                         <div class="timeline-item" id="milestone-fev2024" data-category="education">
-                            <div class="timeline-node" aria-hidden="true">
-                                <i class="fas fa-university"></i>
-                                <span class="node-ripple"></span>
+                            <div class="timeline-meta">
+                                <span class="timeline-depth" data-key="depth-m2">−1.400 m</span>
+                                <span class="timeline-date" data-key="time-fev2024">Fevereiro de 2024</span>
                             </div>
+                            <div class="timeline-node" aria-hidden="true"></div>
                             <div class="timeline-card">
                                 <div class="timeline-card-header">
-                                    <div class="timeline-date-badge">
-                                        <i class="far fa-calendar-alt" aria-hidden="true"></i>
-                                        <span data-key="time-fev2024">Fevereiro de 2024</span>
-                                    </div>
                                     <span class="timeline-category-tag tag-education" data-key="cat-education">Educação</span>
                                 </div>
                                 <h3 class="timeline-title" data-key="milestone-2-title">Início do Ensino Superior no CEUB</h3>
-                                <p class="timeline-institution">
-                                    <i class="fas fa-university" aria-hidden="true"></i>
-                                    <span data-key="milestone-2-inst">CEUB — Centro Universitário de Brasília</span>
-                                </p>
+                                <p class="timeline-institution" data-key="milestone-2-inst">CEUB — Centro Universitário de Brasília</p>
                                 <p class="timeline-desc" data-key="milestone-2-desc">
                                     Ingresso no bacharelado em Ciência da Computação no CEUB. Início da formação sólida em algoritmos estruturados, arquitetura de sistemas, estruturas de dados e paradigmas de computação.
                                 </p>
@@ -374,8 +387,8 @@
                                     <span class="timeline-pill">Estruturas de Dados</span>
                                 </div>
                                 <button type="button" class="timeline-expand-btn" aria-expanded="false">
+                                    <span class="expand-sinal" aria-hidden="true"></span>
                                     <span class="btn-text" data-key="btn-view-details">Ver detalhes</span>
-                                    <i class="fas fa-chevron-down" aria-hidden="true"></i>
                                 </button>
                                 <div class="timeline-details" hidden>
                                     <ul class="timeline-highlights">
@@ -389,23 +402,17 @@
 
                         <!-- Marco 3: Setembro de 2024 -->
                         <div class="timeline-item" id="milestone-set2024" data-category="certifications">
-                            <div class="timeline-node" aria-hidden="true">
-                                <i class="fab fa-windows"></i>
-                                <span class="node-ripple"></span>
+                            <div class="timeline-meta">
+                                <span class="timeline-depth" data-key="depth-m3">−1.900 m</span>
+                                <span class="timeline-date" data-key="time-set2024">Setembro de 2024</span>
                             </div>
+                            <div class="timeline-node" aria-hidden="true"></div>
                             <div class="timeline-card">
                                 <div class="timeline-card-header">
-                                    <div class="timeline-date-badge">
-                                        <i class="far fa-calendar-alt" aria-hidden="true"></i>
-                                        <span data-key="time-set2024">Setembro de 2024</span>
-                                    </div>
                                     <span class="timeline-category-tag tag-cert" data-key="cat-cert">Certificação</span>
                                 </div>
-                                <h3 class="timeline-title" data-key="milestone-3-title">Primeiro Certificado: Curso de Informática & Pacote Office</h3>
-                                <p class="timeline-institution">
-                                    <i class="fas fa-award" aria-hidden="true"></i>
-                                    <span data-key="milestone-3-inst">Escola BestMinds</span>
-                                </p>
+                                <h3 class="timeline-title" data-key="milestone-3-title">Primeiro Certificado: Curso de Informática &amp; Pacote Office</h3>
+                                <p class="timeline-institution" data-key="milestone-3-inst">Escola BestMinds</p>
                                 <p class="timeline-desc" data-key="milestone-3-desc">
                                     Conquista da primeira certificação profissional. Domínio do ecossistema Office (Excel avançado, Word, PowerPoint), ambiente Windows e primeiros relatórios visuais com Power BI.
                                 </p>
@@ -417,8 +424,8 @@
                                     <span class="timeline-pill">BestMinds</span>
                                 </div>
                                 <button type="button" class="timeline-expand-btn" aria-expanded="false">
+                                    <span class="expand-sinal" aria-hidden="true"></span>
                                     <span class="btn-text" data-key="btn-view-details">Ver detalhes</span>
-                                    <i class="fas fa-chevron-down" aria-hidden="true"></i>
                                 </button>
                                 <div class="timeline-details" hidden>
                                     <ul class="timeline-highlights">
@@ -432,23 +439,17 @@
 
                         <!-- Marco 4: Final de 2024 / Início de 2025 -->
                         <div class="timeline-item" id="milestone-ini2025" data-category="certifications">
-                            <div class="timeline-node" aria-hidden="true">
-                                <i class="fas fa-laptop-code"></i>
-                                <span class="node-ripple"></span>
+                            <div class="timeline-meta">
+                                <span class="timeline-depth" data-key="depth-m4">−2.400 m</span>
+                                <span class="timeline-date" data-key="time-ini2025">Final de 2024 — Início de 2025</span>
                             </div>
+                            <div class="timeline-node" aria-hidden="true"></div>
                             <div class="timeline-card">
                                 <div class="timeline-card-header">
-                                    <div class="timeline-date-badge">
-                                        <i class="far fa-calendar-alt" aria-hidden="true"></i>
-                                        <span data-key="time-ini2025">Final de 2024 — Início de 2025</span>
-                                    </div>
                                     <span class="timeline-category-tag tag-cert" data-key="cat-cert">Certificação</span>
                                 </div>
-                                <h3 class="timeline-title" data-key="milestone-4-title">Especialização em Python, Java & Banco de Dados</h3>
-                                <p class="timeline-institution">
-                                    <i class="fas fa-award" aria-hidden="true"></i>
-                                    <span data-key="milestone-4-inst">Escola BestMinds & Udemy</span>
-                                </p>
+                                <h3 class="timeline-title" data-key="milestone-4-title">Especialização em Python, Java &amp; Banco de Dados</h3>
+                                <p class="timeline-institution" data-key="milestone-4-inst">Escola BestMinds &amp; Udemy</p>
                                 <p class="timeline-desc" data-key="milestone-4-desc">
                                     Evolução acelerada na formação técnica com certificações em Programação Python, Programação Java e Modelagem de Dados Relacionais em MySQL Workbench, desenvolvendo os primeiros projetos de backend.
                                 </p>
@@ -460,8 +461,8 @@
                                     <span class="timeline-pill">Git / GitHub</span>
                                 </div>
                                 <button type="button" class="timeline-expand-btn" aria-expanded="false">
+                                    <span class="expand-sinal" aria-hidden="true"></span>
                                     <span class="btn-text" data-key="btn-view-details">Ver detalhes</span>
-                                    <i class="fas fa-chevron-down" aria-hidden="true"></i>
                                 </button>
                                 <div class="timeline-details" hidden>
                                     <ul class="timeline-highlights">
@@ -473,40 +474,32 @@
                             </div>
                         </div>
 
-                        <!-- Marco 5: Setembro de 2025 — Estágio CAESB (Destaque Principal) -->
+                        <!-- Marco 5: Setembro de 2025 — Estágio CAESB (marco ativo) -->
                         <div class="timeline-item active-milestone" id="milestone-set2025" data-category="career">
-                            <div class="timeline-node" aria-hidden="true">
-                                <i class="fas fa-briefcase"></i>
-                                <span class="node-ripple pulse-always"></span>
+                            <div class="timeline-meta">
+                                <span class="timeline-depth" data-key="depth-m5">−3.000 m</span>
+                                <span class="timeline-date" data-key="time-set2025">Setembro de 2025</span>
                             </div>
-                            <div class="timeline-card card-spotlight">
+                            <div class="timeline-node" aria-hidden="true"></div>
+                            <div class="timeline-card">
                                 <div class="timeline-card-header">
-                                    <div class="timeline-date-badge highlight-date">
-                                        <i class="far fa-calendar-alt" aria-hidden="true"></i>
-                                        <span data-key="time-set2025">Setembro de 2025</span>
-                                    </div>
-                                    <span class="timeline-category-tag tag-career" data-key="cat-career">
-                                        <span class="status-indicator"></span> Estágio Atual
-                                    </span>
+                                    <span class="timeline-category-tag tag-career" data-key="cat-career">Estágio Atual</span>
                                 </div>
                                 <h3 class="timeline-title" data-key="milestone-5-title">Entrada no Estágio na CAESB</h3>
-                                <p class="timeline-institution">
-                                    <i class="fas fa-building" aria-hidden="true"></i>
-                                    <span data-key="milestone-5-inst">CAESB — Companhia de Saneamento Ambiental do DF</span>
-                                </p>
+                                <p class="timeline-institution" data-key="milestone-5-inst">CAESB — Companhia de Saneamento Ambiental do DF</p>
                                 <p class="timeline-desc" data-key="milestone-5-desc">
                                     Ingresso como estagiário na área de Tecnologia da Informação / Desenvolvimento de Software na CAESB. Atuação prática em desenvolvimento de sistemas corporativos, manutenção de rotinas e bancos de dados em uma empresa pública de grande porte.
                                 </p>
                                 <div class="timeline-tags">
-                                    <span class="timeline-pill highlight-pill">CAESB</span>
-                                    <span class="timeline-pill highlight-pill">Desenvolvimento de Software</span>
+                                    <span class="timeline-pill">CAESB</span>
+                                    <span class="timeline-pill">Desenvolvimento de Software</span>
                                     <span class="timeline-pill">Banco de Dados</span>
                                     <span class="timeline-pill">Ambiente Corporativo</span>
                                     <span class="timeline-pill">Trabalho em Equipe</span>
                                 </div>
                                 <button type="button" class="timeline-expand-btn" aria-expanded="false">
+                                    <span class="expand-sinal" aria-hidden="true"></span>
                                     <span class="btn-text" data-key="btn-view-details">Ver detalhes</span>
-                                    <i class="fas fa-chevron-down" aria-hidden="true"></i>
                                 </button>
                                 <div class="timeline-details" hidden>
                                     <ul class="timeline-highlights">
@@ -518,25 +511,19 @@
                             </div>
                         </div>
 
-                        <!-- Marco 6: 2026 — Presente e Futuro -->
+                        <!-- Marco 6: 2026 — Presente -->
                         <div class="timeline-item" id="milestone-hoje" data-category="career">
-                            <div class="timeline-node" aria-hidden="true">
-                                <i class="fas fa-rocket"></i>
-                                <span class="node-ripple"></span>
+                            <div class="timeline-meta">
+                                <span class="timeline-depth" data-key="depth-m6">−3.600 m</span>
+                                <span class="timeline-date" data-key="time-hoje">2026 — Presente</span>
                             </div>
+                            <div class="timeline-node" aria-hidden="true"></div>
                             <div class="timeline-card">
                                 <div class="timeline-card-header">
-                                    <div class="timeline-date-badge">
-                                        <i class="far fa-calendar-alt" aria-hidden="true"></i>
-                                        <span data-key="time-hoje">2026 — Presente</span>
-                                    </div>
                                     <span class="timeline-category-tag tag-future" data-key="cat-future">Próximos Passos</span>
                                 </div>
-                                <h3 class="timeline-title" data-key="milestone-6-title">Evolução Contínua & Foco em Back-End</h3>
-                                <p class="timeline-institution">
-                                    <i class="fas fa-compass" aria-hidden="true"></i>
-                                    <span data-key="milestone-6-inst">Projetos Pessoais & Carreira Profissional</span>
-                                </p>
+                                <h3 class="timeline-title" data-key="milestone-6-title">Evolução Contínua &amp; Foco em Back-End</h3>
+                                <p class="timeline-institution" data-key="milestone-6-inst">Projetos Pessoais &amp; Carreira Profissional</p>
                                 <p class="timeline-desc" data-key="milestone-6-desc">
                                     Desenvolvimento de projetos robustos com Java (Spring Boot), C# (.NET), APIs REST, integração de bancos relacionais e constante aperfeiçoamento com foco em arquitetura limpa e novas tecnologias.
                                 </p>
@@ -547,8 +534,8 @@
                                     <span class="timeline-pill">Arquitetura Limpa</span>
                                 </div>
                                 <button type="button" class="timeline-expand-btn" aria-expanded="false">
+                                    <span class="expand-sinal" aria-hidden="true"></span>
                                     <span class="btn-text" data-key="btn-view-details">Ver detalhes</span>
-                                    <i class="fas fa-chevron-down" aria-hidden="true"></i>
                                 </button>
                                 <div class="timeline-details" hidden>
                                     <ul class="timeline-highlights">
@@ -563,767 +550,247 @@
                 </div>
             </section>
 
-            <!-- --- SKILLS --- -->
-            <section id="skills-section" class="section skills reveal">
+            <section id="skills-section" class="section skills zona reveal" data-profundidade="4000" data-zona="abissal">
+                <div class="criatura criatura-dumbo" data-parallax="0.06" aria-hidden="true">
+                    <svg viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                        <path d="M72,124 C70,70 98,34 120,34 C142,34 170,70 168,124" />
+                        <path d="M80,84 C60,64 40,64 34,78 C30,90 48,98 76,98" />
+                        <path d="M160,84 C180,64 200,64 206,78 C210,90 192,98 164,98" />
+                        <circle cx="103" cy="104" r="6" />
+                        <circle cx="103" cy="104" r="2" />
+                        <circle cx="137" cy="104" r="6" />
+                        <circle cx="137" cy="104" r="2" />
+                        <path d="M72,124 C56,150 36,176 18,200 Q35,190 52,212 Q69,192 86,214 Q103,194 120,216 Q137,194 154,214 Q171,192 188,212 Q205,190 222,200 C204,176 184,150 168,124" />
+                        <path d="M108,128 C90,160 66,190 52,212" />
+                        <path d="M114,130 C104,165 92,195 86,214" />
+                        <path d="M120,130 C120,170 120,195 120,216" />
+                        <path d="M126,130 C136,165 148,195 154,214" />
+                        <path d="M132,128 C150,160 174,190 188,212" />
+                        <path class="ventosas" d="M112,140 C97,166 77,192 62,206" />
+                        <path class="ventosas" d="M124,140 C124,172 124,192 124,208" />
+                        <path class="ventosas" d="M136,140 C152,166 170,190 180,204" />
+                    </svg>
+                </div>
+
                 <div class="container">
-                    <p class="section-eyebrow" data-key="eyebrow-skills">Stack técnica</p>
-                    <h2 class="section-title" data-key="skills-title" data-i18n-html>
-                        Minhas <span class="highlight">Skills</span>
-                    </h2>
+                    <div class="secao-cabecalho">
+                        <p class="marcador-profundidade"><span data-key="depth-skills">−4.000 m — Zona abissal</span></p>
+                        <p class="section-eyebrow" data-key="eyebrow-skills">Stack técnica</p>
+                    </div>
+                    <h2 class="section-title" data-key="skills-title">Minhas skills</h2>
 
                     <div class="skills-categories">
                         <div class="category">
                             <h3 class="category-title" data-key="programming-languages-title">Linguagens de Programação</h3>
 
                             <div class="subcategory">
-                                <h4 class="subcategory-title">
-                                    <i class="fas fa-server"></i>
-                                    <span data-key="backend-title">Backend</span>
-                                </h4>
-                                <div class="skills-grid stagger">
-                                    <div class="skill-card" data-tech="python">
-                                        <div class="skill-icon">
-                                            <img 
-                                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" 
-                                                alt="" 
-                                                loading="lazy" 
-                                                decoding="async" 
-                                                width="48" 
-                                                height="48" 
-                                            />
-                                        </div>
-                                        <h4 class="skill-name" data-key="python">Python</h4>
-                                    </div>
-
-                                    <div class="skill-card" data-tech="java">
-                                        <div class="skill-icon">
-                                            <img 
-                                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" 
-                                                alt="" 
-                                                loading="lazy" 
-                                                decoding="async" 
-                                                width="48" 
-                                                height="48" 
-                                            />
-                                        </div>
-                                        <h4 class="skill-name" data-key="java">Java</h4>
-                                    </div>
-
-                                    <div class="skill-card" data-tech="csharp">
-                                        <div class="skill-icon">
-                                            <img 
-                                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/csharp/csharp-original.svg" 
-                                                alt="" 
-                                                loading="lazy" 
-                                                decoding="async" 
-                                                width="48" 
-                                                height="48" 
-                                            />
-                                        </div>
-                                        <h4 class="skill-name" data-key="csharp">C#</h4>
-                                    </div>
-
-                                    <div class="skill-card" data-tech="ruby">
-                                        <div class="skill-icon">
-                                            <img 
-                                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/ruby/ruby-original.svg"
-                                                alt="" 
-                                                loading="lazy" 
-                                                decoding="async" 
-                                                width="48" 
-                                                height="48" 
-                                            />
-                                        </div>
-                                        <h4 class="skill-name" data-key="ruby">Ruby</h4>
-                                    </div>
-
-                                    <div class="skill-card" data-tech="javascript">
-                                        <div class="skill-icon">
-                                            <img 
-                                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" 
-                                                alt="" 
-                                                loading="lazy" 
-                                                decoding="async" 
-                                                width="48" 
-                                                height="48" 
-                                            />
-                                        </div>
-                                        <h4 class="skill-name" data-key="javascript">JavaScript</h4>
-                                    </div>
-                                </div>
+                                <h4 class="subcategory-title" data-key="backend-title">Backend</h4>
+                                <ul class="skills-grid">
+                                    <li class="skill-card" data-tech="python"><span class="skill-name" data-key="python">Python</span></li>
+                                    <li class="skill-card" data-tech="java"><span class="skill-name" data-key="java">Java</span></li>
+                                    <li class="skill-card" data-tech="csharp"><span class="skill-name" data-key="csharp">C#</span></li>
+                                    <li class="skill-card" data-tech="ruby"><span class="skill-name" data-key="ruby">Ruby</span></li>
+                                    <li class="skill-card" data-tech="javascript"><span class="skill-name" data-key="javascript">JavaScript</span></li>
+                                </ul>
                             </div>
 
                             <div class="subcategory">
-                                <h4 class="subcategory-title">
-                                    <i class="fas fa-laptop-code"></i> 
-                                    <span data-key="frontend-title">Frontend</span>
-                                </h4>
-                                <div class="skills-grid stagger">
-                                    <div class="skill-card" data-tech="html">
-                                        <div class="skill-icon">
-                                            <img 
-                                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg"
-                                                alt="" 
-                                                loading="lazy" 
-                                                decoding="async" 
-                                                width="48" 
-                                                height="48" 
-                                            />
-                                        </div>
-                                        <h4 class="skill-name" data-key="html">HTML</h4>
-                                    </div>
-
-                                    <div class="skill-card" data-tech="xhtml">
-                                        <div class="skill-icon">
-                                            <img
-                                                src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill='%231e88e5' d='M71 460 30 0h452l-41 460-185 52z'/%3E%3Cpath fill='%2342a5f5' d='M256 472l149-41 35-402H256z'/%3E%3Ctext x='256' y='330' font-family='Arial,sans-serif' font-size='230' font-weight='bold' text-anchor='middle' fill='%23fff'%3EX%3C/text%3E%3C/svg%3E"
-                                                alt=""
-                                                loading="lazy"
-                                                decoding="async"
-                                                width="48"
-                                                height="48"
-                                            />
-                                        </div>
-                                        <h4 class="skill-name" data-key="xhtml">XHTML</h4>
-                                    </div>
-
-                                    <div class="skill-card" data-tech="css">
-                                        <div class="skill-icon">
-                                            <img 
-                                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" 
-                                                alt="" 
-                                                loading="lazy" 
-                                                decoding="async" 
-                                                width="48" 
-                                                height="48" 
-                                            />
-                                        </div>
-                                        <h4 class="skill-name" data-key="css">CSS</h4>
-                                    </div>
-                                </div>
+                                <h4 class="subcategory-title" data-key="frontend-title">Frontend</h4>
+                                <ul class="skills-grid">
+                                    <li class="skill-card" data-tech="html"><span class="skill-name" data-key="html">HTML</span></li>
+                                    <li class="skill-card" data-tech="xhtml"><span class="skill-name" data-key="xhtml">XHTML</span></li>
+                                    <li class="skill-card" data-tech="css"><span class="skill-name" data-key="css">CSS</span></li>
+                                </ul>
                             </div>
 
                             <div class="subcategory">
-                                <h4 class="subcategory-title">
-                                    <i class="fas fa-database"></i>
-                                    <span data-key="database-title">Banco de Dados</span>
-                                </h4>
-                                <div class="skills-grid stagger">
-                                    <div class="skill-card" data-tech="sql">
-                                        <div class="skill-icon">
-                                            <img 
-                                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg"
-                                                alt="" 
-                                                loading="lazy" 
-                                                decoding="async" 
-                                                width="48" 
-                                                height="48" 
-                                            />
-                                        </div>
-                                        <h4 class="skill-name" data-key="sql">SQL</h4>
-                                    </div>
-
-                                    <div class="skill-card" data-tech="sqlserver">
-                                        <div class="skill-icon">
-                                            <img 
-                                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/microsoftsqlserver/microsoftsqlserver-original.svg"
-                                                alt="" 
-                                                loading="lazy" 
-                                                decoding="async" 
-                                                width="48" 
-                                                height="48" 
-                                            />
-                                        </div>
-                                        <h4 class="skill-name" data-key="sqlserver">SQL Server</h4>
-                                    </div>
-
-                                    <div class="skill-card" data-tech="sqlite">
-                                        <div class="skill-icon">
-                                            <img 
-                                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlite/sqlite-original.svg" 
-                                                alt="" 
-                                                loading="lazy" 
-                                                decoding="async" 
-                                                width="48" 
-                                                height="48" 
-                                            />
-                                        </div>
-                                        <h4 class="skill-name" data-key="sqlite">SQLite</h4>
-                                    </div>
-                                </div>
+                                <h4 class="subcategory-title" data-key="database-title">Banco de Dados</h4>
+                                <ul class="skills-grid">
+                                    <li class="skill-card" data-tech="sql"><span class="skill-name" data-key="sql">SQL</span></li>
+                                    <li class="skill-card" data-tech="sqlserver"><span class="skill-name" data-key="sqlserver">SQL Server</span></li>
+                                    <li class="skill-card" data-tech="sqlite"><span class="skill-name" data-key="sqlite">SQLite</span></li>
+                                </ul>
                             </div>
 
                             <div class="subcategory">
-                                <h4 class="subcategory-title">
-                                    <i class="fas fa-cubes"></i>
-                                    <span data-key="frameworks-title">Frameworks</span>
-                                </h4>
-                                <div class="skills-grid stagger">
-                                    <div class="skill-card" data-tech="spring-boot">
-                                        <div class="skill-icon">
-                                            <img 
-                                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg"
-                                                alt="" 
-                                                loading="lazy" 
-                                                decoding="async" 
-                                                width="48" 
-                                                height="48" 
-                                            />
-                                        </div>
-                                        <h4 class="skill-name" data-key="spring-boot">Spring Boot</h4>
-                                    </div>
-
-                                    <div class="skill-card" data-tech="dotnet">
-                                        <div class="skill-icon">
-                                            <img 
-                                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dotnetcore/dotnetcore-original.svg"
-                                                alt="" 
-                                                loading="lazy" 
-                                                decoding="async" 
-                                                width="48" 
-                                                height="48" 
-                                            />
-                                        </div>
-                                        <h4 class="skill-name" data-key="dotnet">.NET</h4>
-                                    </div>
-
-                                    <div class="skill-card" data-tech="rails">
-                                        <div class="skill-icon">
-                                            <img 
-                                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/rails/rails-plain.svg" 
-                                                alt="" 
-                                                loading="lazy" 
-                                                decoding="async" 
-                                                width="48" 
-                                                height="48" 
-                                            />
-                                        </div>
-                                        <h4 class="skill-name" data-key="rails">Rails</h4>
-                                    </div>
-
-                                    <div class="skill-card" data-tech="django">
-                                        <div class="skill-icon">
-                                            <img 
-                                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg"
-                                                alt="" 
-                                                loading="lazy" 
-                                                decoding="async" 
-                                                width="48" 
-                                                height="48" 
-                                            />
-                                        </div>
-                                        <h4 class="skill-name" data-key="django">Django</h4>
-                                    </div>
-
-                                    <div class="skill-card" data-tech="nodejs">
-                                        <div class="skill-icon">
-                                            <img 
-                                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg"
-                                                alt="" 
-                                                loading="lazy" 
-                                                decoding="async" 
-                                                width="48" 
-                                                height="48" 
-                                            />
-                                        </div>
-                                        <h4 class="skill-name" data-key="nodejs">Node.js</h4>
-                                    </div>
-
-                                    <div class="skill-card" data-tech="react">
-                                        <div class="skill-icon">
-                                            <img 
-                                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg"
-                                                alt="" 
-                                                loading="lazy" 
-                                                decoding="async" 
-                                                width="48" 
-                                                height="48" 
-                                            />
-                                        </div>
-                                        <h4 class="skill-name" data-key="react">React</h4>
-                                    </div>
-
-                                    <div class="skill-card" data-tech="vite">
-                                        <div class="skill-icon">
-                                            <img 
-                                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitejs/vitejs-original.svg" 
-                                                alt="" 
-                                                loading="lazy" 
-                                                decoding="async" 
-                                                width="48" 
-                                                height="48" 
-                                            />
-                                        </div>
-                                        <h4 class="skill-name" data-key="vite">Vite</h4>
-                                    </div>
-
-                                    <div class="skill-card" data-tech="nextjs">
-                                        <div class="skill-icon">
-                                            <img 
-                                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg"
-                                                alt="" 
-                                                loading="lazy" 
-                                                decoding="async" 
-                                                width="48" 
-                                                height="48" 
-                                            />
-                                        </div>
-                                        <h4 class="skill-name" data-key="nextjs">NextJS</h4>
-                                    </div>
-                                </div>
+                                <h4 class="subcategory-title" data-key="frameworks-title">Frameworks</h4>
+                                <ul class="skills-grid">
+                                    <li class="skill-card" data-tech="spring-boot"><span class="skill-name" data-key="spring-boot">Spring Boot</span></li>
+                                    <li class="skill-card" data-tech="dotnet"><span class="skill-name" data-key="dotnet">.NET</span></li>
+                                    <li class="skill-card" data-tech="rails"><span class="skill-name" data-key="rails">Rails</span></li>
+                                    <li class="skill-card" data-tech="django"><span class="skill-name" data-key="django">Django</span></li>
+                                    <li class="skill-card" data-tech="nodejs"><span class="skill-name" data-key="nodejs">Node.js</span></li>
+                                    <li class="skill-card" data-tech="react"><span class="skill-name" data-key="react">React</span></li>
+                                    <li class="skill-card" data-tech="vite"><span class="skill-name" data-key="vite">Vite</span></li>
+                                    <li class="skill-card" data-tech="nextjs"><span class="skill-name" data-key="nextjs">NextJS</span></li>
+                                </ul>
                             </div>
                         </div>
 
-                        <!-- Ferramentas -->
-                        <div class="category reveal">
+                        <div class="category">
                             <h3 class="category-title" data-key="tools-title">Ferramentas &amp; Tecnologias</h3>
 
                             <div class="subcategory">
-                                <h4 class="subcategory-title">
-                                    <i class="fas fa-code"></i>
-                                    <span data-key="ides-title">IDEs</span>
-                                </h4>
-                                <div class="skills-grid compact stagger">
-                                    <div class="tool-card" data-tool="jet-brains">
-                                        <div class="tool-icon">
-                                            <img 
-                                                 src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jetbrains/jetbrains-original.svg"
-                                                alt="" 
-                                                loading="lazy" 
-                                                decoding="async" 
-                                                width="40" 
-                                                height="40" 
-                                            />
-                                        </div>
-                                        <span class="tool-name" data-key="jet-brains">JetBrains</span>
-                                    </div>
-
-                                    <div class="tool-card" data-tool="pycharm">
-                                        <div class="tool-icon">
-                                            <img 
-                                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pycharm/pycharm-original.svg"
-                                                alt="" 
-                                                loading="lazy" 
-                                                decoding="async" 
-                                                width="40" 
-                                                height="40" 
-                                            />
-                                        </div>
-                                        <span class="tool-name" data-key="pycharm">PyCharm</span>
-                                    </div>
-
-                                    <div class="tool-card" data-tool="intellij">
-                                        <div class="tool-icon">
-                                            <img 
-                                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/intellij/intellij-original.svg"
-                                                alt="" 
-                                                loading="lazy" 
-                                                decoding="async" 
-                                                width="40" 
-                                                height="40" 
-                                            />
-                                        </div>
-                                        <span class="tool-name" data-key="intellij">IntelliJ</span>
-                                    </div>
-
-                                    <div class="tool-card" data-tool="rubymine">
-                                        <div class="tool-icon">
-                                            <img 
-                                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/rubymine/rubymine-original.svg"
-                                                alt="" 
-                                                loading="lazy" 
-                                                decoding="async" 
-                                                width="40" 
-                                                height="40" 
-                                            />
-                                        </div>
-                                        <span class="tool-name" data-key="rubymine">RubyMine</span>
-                                    </div>
-
-                                    <div class="tool-card" data-tool="rider">
-                                        <div class="tool-icon">
-                                            <img 
-                                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/rider/rider-original.svg"
-                                                alt="" 
-                                                loading="lazy" 
-                                                decoding="async" 
-                                                width="40" 
-                                                height="40" 
-                                            />
-                                        </div>
-                                        <span class="tool-name" data-key="rider">Rider</span>
-                                    </div>
-
-                                    <div class="tool-card" data-tool="data-grip">
-                                        <div class="tool-icon">
-                                            <img 
-                                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/datagrip/datagrip-original.svg"
-                                                alt="" 
-                                                loading="lazy" 
-                                                decoding="async" 
-                                                width="40" 
-                                                height="40" 
-                                            />
-                                        </div>
-                                        <span class="tool-name" data-key="data-grip">DataGrip</span>
-                                    </div>
-
-                                    <div class="tool-card" data-tool="android-studio">
-                                        <div class="tool-icon">
-                                            <img 
-                                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/androidstudio/androidstudio-original.svg"
-                                                alt="" 
-                                                loading="lazy" 
-                                                decoding="async" 
-                                                width="40" 
-                                                height="40" 
-                                            />
-                                        </div>
-                                        <span class="tool-name" data-key="android-studio">Android Studio</span>
-                                    </div>
-
-                                    <div class="tool-card" data-tool="antigravity">
-                                        <div class="tool-icon">
-                                            <img 
-                                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/antigravity/antigravity-original.svg"
-                                                alt="" 
-                                                loading="lazy" 
-                                                decoding="async" 
-                                                width="40" 
-                                                height="40" 
-                                            />
-                                        </div>
-                                        <span class="tool-name" data-key="antigravity">Antigravity</span>
-                                    </div>
-
-                                    <div class="tool-card" data-tool="vs-code">
-                                        <div class="tool-icon">
-                                            <img 
-                                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg" 
-                                                alt="" 
-                                                loading="lazy" 
-                                                decoding="async" 
-                                                width="40" 
-                                                height="40" 
-                                            />
-                                        </div>
-                                        <span class="tool-name" data-key="vs-code">VS Code</span>
-                                    </div>
-
-                                    <div class="tool-card" data-tool="visual-studio">
-                                        <div class="tool-icon">
-                                            <img 
-                                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/visualstudio/visualstudio-original.svg"
-                                                alt="" 
-                                                loading="lazy" 
-                                                decoding="async" 
-                                                width="40" 
-                                                height="40" 
-                                            />
-                                        </div>
-                                        <span class="tool-name" data-key="visual-studio">Visual Studio</span>
-                                    </div>
-
-                                    <div class="tool-card" data-tool="ssms">
-                                        <div class="tool-icon">
-                                            <img 
-                                                src="https://datamodel.com/wp-content/uploads/2025/05/ssms_21.png" 
-                                                alt="" 
-                                                loading="lazy" 
-                                                decoding="async" 
-                                                width="40" 
-                                                height="40" 
-                                            />
-                                        </div>
-                                        <span class="tool-name" data-key="ssms">SSMS</span>
-                                    </div>
-
-                                    <div class="tool-card" data-tool="pgadmin4">
-                                        <div class="tool-icon">
-                                            <img 
-                                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" 
-                                                alt="" 
-                                                loading="lazy" 
-                                                decoding="async" 
-                                                width="40" 
-                                                height="40" 
-                                            />
-                                        </div>
-                                        <span class="tool-name" data-key="pgadmin4">PGAdmin4</span>
-                                    </div>
-                                </div>
+                                <h4 class="subcategory-title" data-key="ides-title">IDEs</h4>
+                                <ul class="skills-grid">
+                                    <li class="tool-card" data-tool="jet-brains"><span class="tool-name" data-key="jet-brains">JetBrains</span></li>
+                                    <li class="tool-card" data-tool="pycharm"><span class="tool-name" data-key="pycharm">PyCharm</span></li>
+                                    <li class="tool-card" data-tool="intellij"><span class="tool-name" data-key="intellij">IntelliJ</span></li>
+                                    <li class="tool-card" data-tool="rubymine"><span class="tool-name" data-key="rubymine">RubyMine</span></li>
+                                    <li class="tool-card" data-tool="rider"><span class="tool-name" data-key="rider">Rider</span></li>
+                                    <li class="tool-card" data-tool="data-grip"><span class="tool-name" data-key="data-grip">DataGrip</span></li>
+                                    <li class="tool-card" data-tool="android-studio"><span class="tool-name" data-key="android-studio">Android Studio</span></li>
+                                    <li class="tool-card" data-tool="antigravity"><span class="tool-name" data-key="antigravity">Antigravity</span></li>
+                                    <li class="tool-card" data-tool="vs-code"><span class="tool-name" data-key="vs-code">VS Code</span></li>
+                                    <li class="tool-card" data-tool="visual-studio"><span class="tool-name" data-key="visual-studio">Visual Studio</span></li>
+                                    <li class="tool-card" data-tool="ssms"><span class="tool-name" data-key="ssms">SSMS</span></li>
+                                    <li class="tool-card" data-tool="pgadmin4"><span class="tool-name" data-key="pgadmin4">PGAdmin4</span></li>
+                                </ul>
                             </div>
 
                             <div class="subcategory">
-                                <h4 class="subcategory-title">
-                                    <i class="fas fa-code-branch"></i>
-                                    <span data-key="version-control-title">Versionamento e Colaborações</span>
-                                </h4>
-                                <div class="skills-grid compact stagger">
-                                    <div class="tool-card" data-tool="git">
-                                        <div class="tool-icon">
-                                            <img 
-                                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg"
-                                                alt="" 
-                                                loading="lazy" 
-                                                decoding="async" 
-                                                width="40" 
-                                                height="40" 
-                                            />
-                                        </div>
-                                        <span class="tool-name" data-key="git">Git</span>
-                                    </div>
-
-                                    <div class="tool-card" data-tool="github">
-                                        <div class="tool-icon">
-                                            <img 
-                                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg"
-                                                alt="" 
-                                                loading="lazy" 
-                                                decoding="async" 
-                                                width="40" 
-                                                height="40" 
-                                            />
-                                        </div>
-                                        <span class="tool-name" data-key="github">GitHub</span>
-                                    </div>
-
-                                    <div class="tool-card" data-tool="gitlab">
-                                        <div class="tool-icon">
-                                            <img 
-                                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/gitlab/gitlab-original.svg" 
-                                                alt="" 
-                                                loading="lazy" 
-                                                decoding="async" 
-                                                width="40" 
-                                                height="40" 
-                                            />
-                                        </div>
-                                        <span class="tool-name" data-key="gitlab">GitLab</span>
-                                    </div>
-
-                                    <div class="tool-card" data-tool="subversion">
-                                        <div class="tool-icon">
-                                            <img 
-                                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/subversion/subversion-original.svg" 
-                                                alt="" 
-                                                loading="lazy" 
-                                                decoding="async" 
-                                                width="40" 
-                                                height="40" 
-                                            />
-                                        </div>
-                                        <span class="tool-name" data-key="subversion">Subversion</span>
-                                    </div>
-
-                                    <div class="tool-card" data-tool="tortoisesvn">
-                                        <div class="tool-icon">
-                                            <img 
-                                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tortoisegit/tortoisegit-original.svg"
-                                                alt="" 
-                                                loading="lazy" 
-                                                decoding="async" 
-                                                width="40" 
-                                                height="40" 
-                                            />
-                                        </div>
-                                        <span class="tool-name" data-key="tortoisesvn">TortoiseSVN</span>
-                                    </div>
-                                </div>
+                                <h4 class="subcategory-title" data-key="version-control-title">Versionamento e Colaborações</h4>
+                                <ul class="skills-grid">
+                                    <li class="tool-card" data-tool="git"><span class="tool-name" data-key="git">Git</span></li>
+                                    <li class="tool-card" data-tool="github"><span class="tool-name" data-key="github">GitHub</span></li>
+                                    <li class="tool-card" data-tool="gitlab"><span class="tool-name" data-key="gitlab">GitLab</span></li>
+                                    <li class="tool-card" data-tool="subversion"><span class="tool-name" data-key="subversion">Subversion</span></li>
+                                    <li class="tool-card" data-tool="tortoisesvn"><span class="tool-name" data-key="tortoisesvn">TortoiseSVN</span></li>
+                                </ul>
                             </div>
 
                             <div class="subcategory">
-                                <h4 class="subcategory-title">
-                                    <i class="fas fa-file-alt"></i>
-                                    <span data-key="office-title">Office</span>
-                                </h4>
-                                <div class="skills-grid compact stagger">
-                                    <div class="tool-card" data-tool="word">
-                                        <div class="tool-icon">
-                                            <img 
-                                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Microsoft_Office_Word_%282025%E2%80%93present%29.svg/960px-Microsoft_Office_Word_%282025%E2%80%93present%29.svg.png" 
-                                                alt="" 
-                                                loading="lazy" 
-                                                decoding="async" 
-                                                width="40" 
-                                                height="40" 
-                                            />
-                                        </div>
-                                        <span class="tool-name" data-key="word">Word</span>
-                                    </div>
-
-                                    <div class="tool-card" data-tool="power-point">
-                                        <div class="tool-icon">
-                                            <img 
-                                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Microsoft_Office_PowerPoint_%282019%E2%80%932025%29.svg/960px-Microsoft_Office_PowerPoint_%282019%E2%80%932025%29.svg.png" 
-                                                alt="" 
-                                                loading="lazy" 
-                                                decoding="async" 
-                                                width="40" 
-                                                height="40" 
-                                            />
-                                        </div>
-                                        <span class="tool-name" data-key="power-point">PowerPoint</span>
-                                    </div>
-
-                                    <div class="tool-card" data-tool="excel">
-                                        <div class="tool-icon">
-                                            <img 
-                                                src="https://images.icon-icons.com/2397/PNG/512/microsoft_office_excel_logo_icon_145720.png" 
-                                                alt="" 
-                                                loading="lazy" 
-                                                decoding="async" 
-                                                width="40" 
-                                                height="40" 
-                                            />
-                                        </div>
-                                        <span class="tool-name" data-key="excel">Excel</span>
-                                    </div>
-
-                                    <div class="tool-card" data-tool="power-bi">
-                                        <div class="tool-icon">
-                                            <img 
-                                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/New_Power_BI_Logo.svg/960px-New_Power_BI_Logo.svg.png" 
-                                                alt="" 
-                                                loading="lazy" 
-                                                decoding="async" 
-                                                width="40" 
-                                                height="40" 
-                                            />
-                                        </div>
-                                        <span class="tool-name" data-key="power-bi">Power BI</span>
-                                    </div>
-                                </div>
+                                <h4 class="subcategory-title" data-key="office-title">Office</h4>
+                                <ul class="skills-grid">
+                                    <li class="tool-card" data-tool="word"><span class="tool-name" data-key="word">Word</span></li>
+                                    <li class="tool-card" data-tool="power-point"><span class="tool-name" data-key="power-point">PowerPoint</span></li>
+                                    <li class="tool-card" data-tool="excel"><span class="tool-name" data-key="excel">Excel</span></li>
+                                    <li class="tool-card" data-tool="power-bi"><span class="tool-name" data-key="power-bi">Power BI</span></li>
+                                </ul>
                             </div>
 
                             <div class="subcategory">
-                                <h4 class="subcategory-title">
-                                    <i class="fas fa-desktop"></i>
-                                    <span data-key="operating-systems">Sistemas Operacionais</span>
-                                </h4>
-                                <div class="skills-grid compact stagger">
-                                    <div class="tool-card" data-tool="windows">
-                                        <div class="tool-icon">
-                                            <img 
-                                                src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/windows8/windows8-original.svg"
-                                                alt="" 
-                                                loading="lazy" 
-                                                decoding="async" 
-                                                width="40" 
-                                                height="40" 
-                                            />
-                                        </div>
-                                        <span class="tool-name" data-key="windows">Windows</span>
-                                    </div>
-                                </div>
+                                <h4 class="subcategory-title" data-key="operating-systems">Sistemas Operacionais</h4>
+                                <ul class="skills-grid">
+                                    <li class="tool-card" data-tool="windows"><span class="tool-name" data-key="windows">Windows</span></li>
+                                </ul>
                             </div>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- --- CERTIFICATIONS --- -->
-            <section id="certifications-section" class="section certifications reveal">
+            <section id="certifications-section" class="section certifications zona reveal" data-profundidade="5000" data-zona="abissal">
                 <div class="container">
-                    <p class="section-eyebrow" data-key="eyebrow-certifications">Formação contínua</p>
-                    <h2 class="section-title" data-key="certifications-title" data-i18n-html>Meus <span class="highlight">Certificados</span></h2>
+                    <div class="secao-cabecalho">
+                        <p class="marcador-profundidade"><span data-key="depth-certifications">−5.000 m — Zona abissal</span></p>
+                        <p class="section-eyebrow" data-key="eyebrow-certifications">Formação contínua</p>
+                    </div>
+                    <h2 class="section-title" data-key="certifications-title">Minha formação</h2>
 
-                    <div class="certifications-grid stagger">
-                        <div class="certification-card">
-                            <div class="certification-header">
-                                <div class="certification-icon">
-                                    <i class="fab fa-windows"></i>
-                                </div>
+                    <ol class="certifications-grid">
+                        <li class="certification-card">
+                            <span class="certification-date" data-key="cert-1-date">2024</span>
+                            <div>
                                 <h3 class="certification-title" data-key="cert-1-title">Curso de Informática</h3>
+                                <p class="certification-description" data-key="cert-1-desc">
+                                    Curso de Informática onde aprendi a mexer com o Pacote Office, além de aprender a usar o Windows e o Power BI.
+                                </p>
                             </div>
-                            <p class="certification-description" data-key="cert-1-desc">
-                                Curso de Informática onde aprendi a mexer com o Pacote Office, além de aprender a usar o Windows e o Power BI.
-                            </p>
-                            <div class="certification-info">
-                                <span class="certification-issuer" data-key="cert-1-issuer">Escola BestMinds</span>
-                                <span class="certification-date" data-key="cert-1-date">2024</span>
-                            </div>
-                        </div>
+                            <span class="certification-issuer" data-key="cert-1-issuer">Escola BestMinds</span>
+                        </li>
 
-                        <div class="certification-card">
-                            <div class="certification-header">
-                                <div class="certification-icon">
-                                    <i class="fab fa-python"></i>
-                                </div>
+                        <li class="certification-card">
+                            <span class="certification-date" data-key="cert-2-date">2024</span>
+                            <div>
                                 <h3 class="certification-title" data-key="cert-2-title">Programação Python</h3>
+                                <p class="certification-description" data-key="cert-2-desc">Curso de Programação em Python.</p>
                             </div>
-                            <p class="certification-description" data-key="cert-2-desc">Curso de Programação em Python.</p>
-                            <div class="certification-info">
-                                <span class="certification-issuer" data-key="cert-2-issuer">Escola BestMinds</span>
-                                <span class="certification-date" data-key="cert-2-date">2024</span>
-                            </div>
-                        </div>
+                            <span class="certification-issuer" data-key="cert-2-issuer">Escola BestMinds</span>
+                        </li>
 
-                        <div class="certification-card">
-                            <div class="certification-header">
-                                <div class="certification-icon">
-                                    <i class="fab fa-java"></i>
-                                </div>
+                        <li class="certification-card">
+                            <span class="certification-date" data-key="cert-3-date">2025</span>
+                            <div>
                                 <h3 class="certification-title" data-key="cert-3-title">Programação Java</h3>
+                                <p class="certification-description" data-key="cert-3-desc">Curso de Programação em Java.</p>
                             </div>
-                            <p class="certification-description" data-key="cert-3-desc">Curso de Programação em Java.</p>
-                            <div class="certification-info">
-                                <span class="certification-issuer" data-key="cert-3-issuer">Escola BestMinds</span>
-                                <span class="certification-date" data-key="cert-3-date">2025</span>
-                            </div>
-                        </div>
+                            <span class="certification-issuer" data-key="cert-3-issuer">Escola BestMinds</span>
+                        </li>
 
-                        <div class="certification-card">
-                            <div class="certification-header">
-                                <div class="certification-icon">
-                                    <i class="fa-solid fa-database"></i>
-                                </div>
+                        <li class="certification-card">
+                            <span class="certification-date" data-key="cert-4-date">2025</span>
+                            <div>
                                 <h3 class="certification-title" data-key="cert-4-title">Modelagem de Dados em Banco de Dados</h3>
+                                <p class="certification-description" data-key="cert-4-desc">
+                                    Aprendendo a modelar dados em banco de dados relacionais, utilizando o MySQL Workbench.
+                                </p>
                             </div>
-                            <p class="certification-description" data-key="cert-4-desc">
-                                Aprendendo a modelar dados em banco de dados relacionais, utilizando o MySQL Workbench.
-                            </p>
-                            <div class="certification-info">
-                                <span class="certification-issuer" data-key="cert-4-issuer">Udemy</span>
-                                <span class="certification-date" data-key="cert-4-date">2025</span>
-                            </div>
-                        </div>
-                    </div>
+                            <span class="certification-issuer" data-key="cert-4-issuer">Udemy</span>
+                        </li>
+                    </ol>
                 </div>
             </section>
 
-            <!-- --- PROJECTS --- -->
-            <section id="projects-section" class="section projects reveal">
+            <section id="projects-section" class="section projects zona reveal" data-profundidade="6000" data-zona="hadal">
+                <div class="criatura criatura-agua-viva" data-parallax="0.05" aria-hidden="true">
+                    <svg viewBox="0 0 260 560" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                        <defs>
+                            <filter id="brilho-sino" x="-20%" y="-20%" width="140%" height="140%">
+                                <feGaussianBlur stdDeviation="3" />
+                            </filter>
+                        </defs>
+                        <path class="sino-brilho" filter="url(#brilho-sino)" d="M30,132 C30,62 78,22 130,22 C182,22 230,62 230,132" />
+                        <path d="M30,132 C30,62 78,22 130,22 C182,22 230,62 230,132 q-12.5,12 -25,0 q-12.5,12 -25,0 q-12.5,12 -25,0 q-12.5,12 -25,0 q-12.5,12 -25,0 q-12.5,12 -25,0 q-12.5,12 -25,0 q-12.5,12 -25,0 Z" />
+                        <path d="M52,130 C56,84 90,54 130,52 C170,54 204,84 208,130" />
+                        <path d="M130,26 C118,60 96,98 80,130" />
+                        <path d="M130,26 C126,60 116,98 110,130" />
+                        <path d="M130,26 C134,60 144,98 150,130" />
+                        <path d="M130,26 C142,60 164,98 180,130" />
+                        <path d="M96,100 c-4,-12 8,-20 16,-12" />
+                        <path d="M122,86 c2,-10 16,-10 18,0" />
+                        <path d="M148,90 c6,-10 18,-4 16,8" />
+                        <path d="M118,138 C108,190 128,240 114,300 C102,350 122,390 110,440" />
+                        <path d="M126,138 C124,196 138,250 128,310 C120,360 136,410 128,470" />
+                        <path d="M136,138 C146,192 128,248 142,306 C152,352 134,396 148,450" />
+                        <path d="M144,138 C160,186 150,236 162,290 C170,330 158,370 166,410" />
+                        <path d="M112,160 q-7,6 0,12 q-7,6 0,12 q-7,6 0,12 q-7,6 0,12 q-7,6 0,12 q-7,6 0,12 q-7,6 0,12 q-7,6 0,12 q-7,6 0,12 q-7,6 0,12" />
+                        <path d="M152,160 q7,6 0,12 q7,6 0,12 q7,6 0,12 q7,6 0,12 q7,6 0,12 q7,6 0,12 q7,6 0,12 q7,6 0,12" />
+                        <path d="M42,136 C36,250 50,380 38,540" />
+                        <path d="M67,138 C62,260 74,400 64,530" />
+                        <path d="M92,138 C90,250 98,360 88,500" />
+                        <path d="M168,138 C170,250 160,360 172,500" />
+                        <path d="M193,138 C198,260 186,400 196,530" />
+                        <path d="M218,136 C224,250 210,380 222,540" />
+                    </svg>
+                </div>
+
                 <div class="container">
-                    <p class="section-eyebrow" data-key="eyebrow-projects">Trabalhos selecionados</p>
-                    <h2 class="section-title" data-key="projects-title" data-i18n-html>
-                        Meus <span class="highlight">Projetos</span>
-                    </h2>
+                    <div class="secao-cabecalho">
+                        <p class="marcador-profundidade"><span data-key="depth-projects">−6.000 m — Zona hadal</span></p>
+                        <p class="section-eyebrow" data-key="eyebrow-projects">Trabalhos selecionados</p>
+                    </div>
+                    <h2 class="section-title" data-key="projects-title">Meus projetos</h2>
 
                     <div class="projects-filter" id="projects-filter">
-                        <button class="filter-btn active" data-filter="all" data-key="filter-all">Todos</button>
-                        <button class="filter-btn" data-filter="javascript">JavaScript</button>
-                        <button class="filter-btn" data-filter="react">React</button>
-                        <button class="filter-btn" data-filter="spring">Spring</button>
-                        <button class="filter-btn" data-filter="dotnet">.NET</button>
-                        <button class="filter-btn" data-filter="sqlserver">SQL Server</button>
-                        <button class="filter-btn" data-filter="html">HTML</button>
-                        <button class="filter-btn" data-filter="css">CSS</button>
+                        <button type="button" class="filter-btn active" data-filter="all" data-key="filter-all">Todos</button>
+                        <button type="button" class="filter-btn" data-filter="javascript">JavaScript</button>
+                        <button type="button" class="filter-btn" data-filter="react">React</button>
+                        <button type="button" class="filter-btn" data-filter="spring">Spring</button>
+                        <button type="button" class="filter-btn" data-filter="dotnet">.NET</button>
+                        <button type="button" class="filter-btn" data-filter="sqlserver">SQL Server</button>
+                        <button type="button" class="filter-btn" data-filter="html">HTML</button>
+                        <button type="button" class="filter-btn" data-filter="css">CSS</button>
                     </div>
 
                     <div class="projects-grid">
                         <!-- SGC -->
-                        <div class="project-card" data-tech="react spring sqlserver">
+                        <article class="project-card" data-tech="react spring sqlserver">
                             <div class="project-meta">
                                 <span class="project-status status-concluido" data-key="status-concluido">Concluído</span>
                                 <span class="project-type" data-key="type-personal">Projeto pessoal</span>
                             </div>
-                            <div class="project-header">
-                                <div class="project-icon">
-                                    <i class="fa-solid fa-building-user"></i>
-                                </div>
-                                <h3 class="project-title" data-key="java-project-title">SGC</h3>
-                            </div>
+                            <h3 class="project-title" data-key="java-project-title">SGC</h3>
                             <p class="project-description" data-key="java-project-desc">
                                 Sistema de gestão condominial para administração de moradores, unidades, solicitações e informações do condomínio.
                             </p>
@@ -1334,26 +801,23 @@
                             </div>
                             <div class="project-actions">
                                 <button type="button" class="project-details-btn" data-project="sgc" aria-haspopup="dialog">
-                                    <i class="fas fa-circle-info" aria-hidden="true"></i>
                                     <span data-key="learn-more">Saiba mais</span>
+                                    <span class="seta" aria-hidden="true">→</span>
                                 </button>
                                 <a href="https://github.com/devlucasaf/SGC-Sistema-de-Gestao-De-Condominio" target="_blank" rel="noopener noreferrer" class="project-code-link" aria-label="Ver código no GitHub">
-                                    <i class="fab fa-github" aria-hidden="true"></i>
                                     <span data-key="view-code">Ver código</span>
+                                    <span class="seta" aria-hidden="true">↗</span>
                                 </a>
                             </div>
-                        </div>
+                        </article>
 
                         <!-- Football Games 11 -->
-                        <div class="project-card" data-tech="html css javascript">
+                        <article class="project-card" data-tech="html css javascript">
                             <div class="project-meta">
                                 <span class="project-status status-concluido" data-key="status-concluido">Concluído</span>
                                 <span class="project-type" data-key="type-personal">Projeto pessoal</span>
                             </div>
-                            <div class="project-header">
-                                <div class="project-icon"><i class="fa-regular fa-futbol"></i></div>
-                                <h3 class="project-title" data-key="soccer-project-title">Football Games 11</h3>
-                            </div>
+                            <h3 class="project-title" data-key="soccer-project-title">Football Games 11</h3>
                             <p class="project-description" data-key="soccer-project-desc">
                                 Plataforma de minijogos de futebol com interações e mecânicas executadas diretamente no navegador.
                             </p>
@@ -1364,28 +828,23 @@
                             </div>
                             <div class="project-actions">
                                 <button type="button" class="project-details-btn" data-project="football-games-11" aria-haspopup="dialog">
-                                    <i class="fas fa-circle-info" aria-hidden="true"></i>
                                     <span data-key="learn-more">Saiba mais</span>
+                                    <span class="seta" aria-hidden="true">→</span>
                                 </button>
                                 <a href="https://github.com/devlucasaf/Football-Games-11" target="_blank" rel="noopener noreferrer" class="project-code-link" aria-label="Ver código no GitHub">
-                                    <i class="fab fa-github" aria-hidden="true"></i>
                                     <span data-key="view-code">Ver código</span>
+                                    <span class="seta" aria-hidden="true">↗</span>
                                 </a>
                             </div>
-                        </div>
+                        </article>
 
-                        <!-- Naka Tattos -->
-                        <div class="project-card" data-tech="html css javascript">
+                        <!-- Naka Tattoos -->
+                        <article class="project-card" data-tech="html css javascript">
                             <div class="project-meta">
                                 <span class="project-status status-concluido" data-key="status-concluido">Concluído</span>
                                 <span class="project-type" data-key="type-professional">Projeto profissional</span>
                             </div>
-                            <div class="project-header">
-                                <div class="project-icon">
-                                    <i class="fa-solid fa-paintbrush"></i>
-                                </div>
-                                <h3 class="project-title" data-key="naka-tattos-project-title">Naka Tattos</h3>
-                            </div>
+                            <h3 class="project-title" data-key="naka-tattos-project-title">Naka Tattos</h3>
                             <p class="project-description" data-key="naka-tattos-project-desc">
                                 Site profissional do tatuador Naka Tattos, com portfólio, contato e agendamento.
                             </p>
@@ -1395,29 +854,24 @@
                                 <span class="tech-tag">JavaScript</span>
                             </div>
                             <div class="project-actions">
-                                <button type="button" class="project-details-btn" data-project="naka-tattos" aria-haspopup="dialog">
-                                    <i class="fas fa-circle-info" aria-hidden="true"></i>
+                                <button type="button" class="project-details-btn" data-project="naka-tattoos" aria-haspopup="dialog">
                                     <span data-key="learn-more">Saiba mais</span>
+                                    <span class="seta" aria-hidden="true">→</span>
                                 </button>
                                 <a href="https://github.com/devlucasaf/naka-tattos" target="_blank" rel="noopener noreferrer" class="project-code-link" aria-label="Ver código no GitHub">
-                                    <i class="fab fa-github" aria-hidden="true"></i>
                                     <span data-key="view-code">Ver código</span>
+                                    <span class="seta" aria-hidden="true">↗</span>
                                 </a>
                             </div>
-                        </div>
+                        </article>
 
                         <!-- Money Tracker Control -->
-                        <div class="project-card" data-tech="javascript spring sqlserver">
+                        <article class="project-card" data-tech="javascript spring sqlserver">
                             <div class="project-meta">
                                 <span class="project-status status-concluido" data-key="status-concluido">Concluído</span>
                                 <span class="project-type" data-key="type-personal">Projeto pessoal</span>
                             </div>
-                            <div class="project-header">
-                                <div class="project-icon">
-                                    <i class="fa-solid fa-piggy-bank"></i>
-                                </div>
-                                <h3 class="project-title" data-key="money-tracker-project-title">Money Tracker Control</h3>
-                            </div>
+                            <h3 class="project-title" data-key="money-tracker-project-title">Money Tracker Control</h3>
                             <p class="project-description" data-key="money-tracker-project-desc">
                                 Aplicação de finanças pessoais para registrar receitas, despesas e organizar o orçamento.
                             </p>
@@ -1428,28 +882,23 @@
                             </div>
                             <div class="project-actions">
                                 <button type="button" class="project-details-btn" data-project="money-tracker-control" aria-haspopup="dialog">
-                                    <i class="fas fa-circle-info" aria-hidden="true"></i>
                                     <span data-key="learn-more">Saiba mais</span>
+                                    <span class="seta" aria-hidden="true">→</span>
                                 </button>
                                 <a href="https://github.com/devlucasaf/money-tracker-control" target="_blank" rel="noopener noreferrer" class="project-code-link" aria-label="Ver código no GitHub">
-                                    <i class="fab fa-github" aria-hidden="true"></i>
                                     <span data-key="view-code">Ver código</span>
+                                    <span class="seta" aria-hidden="true">↗</span>
                                 </a>
                             </div>
-                        </div>
+                        </article>
 
                         <!-- UniAura -->
-                        <div class="project-card" data-tech="spring sqlserver javascript">
+                        <article class="project-card" data-tech="spring sqlserver javascript">
                             <div class="project-meta">
                                 <span class="project-status status-em-desenvolvimento" data-key="status-em-desenvolvimento">Em desenvolvimento</span>
                                 <span class="project-type" data-key="type-academic">Projeto pessoal</span>
                             </div>
-                            <div class="project-header">
-                                <div class="project-icon">
-                                    <i class="fas fa-school" aria-hidden="true"></i>
-                                </div>
-                                <h3 class="project-title" data-key="academico-project-title">UniAura</h3>
-                            </div>
+                            <h3 class="project-title" data-key="academico-project-title">UniAura</h3>
                             <p class="project-description" data-key="academico-project-desc">
                                 Sistema acadêmico para gerenciar alunos, professores, turmas, disciplinas e matrículas.
                             </p>
@@ -1459,29 +908,24 @@
                                 <span class="tech-tag">Next</span>
                             </div>
                             <div class="project-actions">
-                                <button type="button" class="project-details-btn" data-project="erp-academic" aria-haspopup="dialog">
-                                    <i class="fas fa-circle-info" aria-hidden="true"></i>
+                                <button type="button" class="project-details-btn" data-project="uniaura" aria-haspopup="dialog">
                                     <span data-key="learn-more">Saiba mais</span>
+                                    <span class="seta" aria-hidden="true">→</span>
                                 </button>
                                 <a href="https://github.com/devlucasaf/UniAura" target="_blank" rel="noopener noreferrer" class="project-code-link" aria-label="Ver código no GitHub">
-                                    <i class="fab fa-github" aria-hidden="true"></i>
                                     <span data-key="view-code">Ver código</span>
+                                    <span class="seta" aria-hidden="true">↗</span>
                                 </a>
                             </div>
-                        </div>
+                        </article>
 
-                        <!-- LiveEvents Ticket -->
-                        <div class="project-card" data-tech="dotnet react sqlserver">
+                        <!-- LiveEvents -->
+                        <article class="project-card" data-tech="dotnet react sqlserver">
                             <div class="project-meta">
                                 <span class="project-status status-em-desenvolvimento" data-key="status-em-desenvolvimento">Em desenvolvimento</span>
                                 <span class="project-type" data-key="type-personal">Projeto pessoal</span>
                             </div>
-                            <div class="project-header">
-                                <div class="project-icon">
-                                    <i class="fas fa-ticket"></i>
-                                </div>
-                                <h3 class="project-title" data-key="liveevents-project-title">LiveEvents</h3>
-                            </div>
+                            <h3 class="project-title" data-key="liveevents-project-title">LiveEvents</h3>
                             <p class="project-description" data-key="liveevents-project-desc">
                                 Sistema de gerenciamento de eventos e venda de ingressos online.
                             </p>
@@ -1492,15 +936,15 @@
                             </div>
                             <div class="project-actions">
                                 <button type="button" class="project-details-btn" data-project="liveevents" aria-haspopup="dialog">
-                                    <i class="fas fa-circle-info" aria-hidden="true"></i>
                                     <span data-key="learn-more">Saiba mais</span>
+                                    <span class="seta" aria-hidden="true">→</span>
                                 </button>
                                 <a href="https://github.com/devlucasaf/LiveEvents" target="_blank" rel="noopener noreferrer" class="project-code-link" aria-label="Ver código no GitHub">
-                                    <i class="fab fa-github" aria-hidden="true"></i>
                                     <span data-key="view-code">Ver código</span>
+                                    <span class="seta" aria-hidden="true">↗</span>
                                 </a>
                             </div>
-                        </div>
+                        </article>
                     </div>
 
                     <p class="projects-empty" id="projects-empty" data-key="projects-empty" hidden>
@@ -1510,19 +954,21 @@
                     <div class="other-projects-section">
                         <a href="https://github.com/devlucasaf?tab=repositories" target="_blank" rel="noopener noreferrer" class="other-projects-link">
                             <span data-key="other-projects-text">Meus outros projetos/estudos</span>
-                            <i class="fas fa-external-link-alt"></i>
+                            <span class="seta" aria-hidden="true">↗</span>
                         </a>
                     </div>
                 </div>
             </section>
 
-            <!-- --- CONTATOS --- -->
-            <section id="contact-section" class="section contact reveal">
+            <section id="contact-section" class="section contact zona reveal" data-profundidade="7000" data-zona="sonar">
                 <div class="container">
-                    <p class="section-eyebrow" data-key="eyebrow-contact">Vamos conversar</p>
-                    <h2 class="section-title" data-key="contact-title" data-i18n-html>
-                        Entre em <span class="highlight">Contato</span>
-                    </h2>
+                    <div class="secao-cabecalho">
+                        <p class="marcador-profundidade">
+                            <span data-key="depth-contact">Sinal de sonar</span>
+                        </p>
+                        <p class="section-eyebrow" data-key="eyebrow-contact">Vamos conversar</p>
+                    </div>
+                    <h2 class="section-title" data-key="contact-title">Vamos conversar</h2>
 
                     <div class="contact-content">
                         <div class="contact-info">
@@ -1530,37 +976,27 @@
                                 Estou sempre aberto a colaborações e feedback!
                             </p>
 
-                            <div class="contact-methods">
-                                <a href="mailto:freitas.lucasaf@gmail.com" class="contact-method">
-                                    <i class="fas fa-envelope" aria-hidden="true"></i>
-                                    <div>
-                                        <h4 data-key="email">E-mail</h4>
-                                        <p>freitas.lucasaf@gmail.com</p>
-                                    </div>
-                                </a>
+                            <div class="contato-email-wrapper">
+                                <div class="sonar" aria-hidden="true">
+                                    <span></span><span></span><span></span>
+                                </div>
+                                <a href="mailto:freitas.lucasaf@gmail.com" class="contato-email">freitas.lucasaf@gmail.com</a>
+                            </div>
 
+                            <div class="contact-methods">
                                 <a href="https://github.com/devlucasaf" target="_blank" rel="noopener noreferrer" class="contact-method">
-                                    <i class="fab fa-github" aria-hidden="true"></i>
-                                    <div>
-                                        <h4 data-key="github">GitHub</h4>
-                                        <p>github.com/devlucasaf</p>
-                                    </div>
+                                    <h4 data-key="github">GitHub</h4>
+                                    <p>github.com/devlucasaf</p>
                                 </a>
 
                                 <a href="https://gitlab.com/devlucasaf" target="_blank" rel="noopener noreferrer" class="contact-method">
-                                    <i class="fab fa-gitlab" aria-hidden="true"></i>
-                                    <div>
-                                        <h4 data-key="gitlab">GitLab</h4>
-                                        <p>gitlab.com/devlucasaf</p>
-                                    </div>
+                                    <h4 data-key="gitlab">GitLab</h4>
+                                    <p>gitlab.com/devlucasaf</p>
                                 </a>
 
                                 <div class="contact-method">
-                                    <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-                                    <div>
-                                        <h4 data-key="location">Localização</h4>
-                                        <p data-key="brazil">Brasília - DF</p>
-                                    </div>
+                                    <h4 data-key="location">Localização</h4>
+                                    <p data-key="brazil">Brasília - DF</p>
                                 </div>
                             </div>
 
@@ -1620,43 +1056,27 @@
             </section>
         </main>
 
-        <!-- --- FOOTER --- -->
         <footer class="footer">
             <div class="container">
                 <div class="footer-content">
-                    <div class="footer-divider" aria-hidden="true">
-                        <span class="divider-line"></span>
-                        <span class="divider-icon">
-                            <i class="fas fa-code"></i>
-                        </span>
-                        <span class="divider-line"></span>
-                    </div>
                     <div class="footer-brand">
-                        <span class="logo" aria-hidden="true">L</span>
-                        <span class="logo-text">LUCAS</span>
+                        <span class="logo" aria-hidden="true">LF/</span>
+                        <span class="logo-text">Lucas Freitas</span>
                     </div>
                     <p class="footer-text" data-key="footer-text">
                         Desenvolvido com HTML, CSS e JavaScript e muito código
                     </p>
-                    <p class="copyright" data-key="copyright">
-                        &copy; 2026 LUCAS. TODOS OS DIREITOS RESERVADOS.
-                    </p>
                     <div class="footer-links">
-                        <a href="pages/faq.html" class="footer-link">
-                            <i class="fas fa-circle-question" aria-hidden="true"></i>
-                            <span data-key="faq-link">Perguntas Frequentes (FAQ)</span>
-                        </a>
-                        <span class="footer-link-divider" aria-hidden="true">•</span>
-                        <a href="pages/licenca.html" class="footer-link">
-                            <i class="fas fa-balance-scale" aria-hidden="true"></i>
-                            <span data-key="license-link">Licença MIT</span>
-                        </a>
+                        <a href="pages/faq.html" class="footer-link" data-key="faq-link">Perguntas Frequentes (FAQ)</a>
+                        <a href="pages/licenca.html" class="footer-link" data-key="license-link">Licença MIT</a>
                     </div>
+                    <p class="copyright" data-key="copyright">
+                        &copy; 2026 Lucas. Todos os direitos reservados.
+                    </p>
                 </div>
             </div>
         </footer>
 
-        <!-- --- MODAL --- -->
         <div id="project-modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-title" aria-describedby="modal-description">
             <div class="modal-backdrop"></div>
             <div class="modal-content">
@@ -1707,20 +1127,20 @@
 
                 <div class="modal-footer">
                     <a id="modal-repo-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                        <i class="fab fa-github" aria-hidden="true"></i>
                         <span data-key="view-code">Ver código</span>
+                        <span class="seta" aria-hidden="true">↗</span>
                     </a>
 
                     <a id="modal-demo-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" hidden>
-                        <i class="fas fa-external-link-alt" aria-hidden="true"></i>
                         <span data-key="view-demo">Ver demonstração</span>
+                        <span class="seta" aria-hidden="true">↗</span>
                     </a>
                 </div>
             </div>
         </div>
 
-        <button id="back-to-top" class="back-to-top" aria-label="Voltar ao topo" title="Voltar ao topo">
-            <i class="fas fa-arrow-up"></i>
+        <button type="button" id="back-to-top" class="back-to-top" aria-label="Voltar ao topo" title="Voltar ao topo">
+            <i class="fas fa-arrow-up" aria-hidden="true"></i>
         </button>
 
         <script type="module" src="js/translations.js"></script>

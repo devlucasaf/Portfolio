@@ -14,6 +14,31 @@ const translationsPtBr = {
     "license-link": "Licença MIT",
     "faq-link": "Perguntas Frequentes (FAQ)",
 
+    // Marcadores de profundidade (Mergulho)
+    "depth-hero": "000 m — Zona epipelágica",
+    "depth-about": "−200 m — Zona mesopelágica",
+    "depth-trajectory": "−1.000 m — Zona batipelágica",
+    "depth-skills": "−4.000 m — Zona abissal",
+    "depth-certifications": "−5.000 m — Zona abissal",
+    "depth-projects": "−6.000 m — Zona hadal",
+    "depth-contact": "Sinal de sonar",
+    "depth-faq": "−6.000 m — Zona hadal",
+    "depth-license": "−6.000 m — Zona hadal",
+    "depth-m1": "−1.000 m",
+    "depth-m2": "−1.400 m",
+    "depth-m3": "−1.900 m",
+    "depth-m4": "−2.400 m",
+    "depth-m5": "−3.000 m",
+    "depth-m6": "−3.600 m",
+
+    // Profundímetro
+    "gauge-zone-epipelagica": "Zona epipelágica",
+    "gauge-zone-mesopelagica": "Zona mesopelágica",
+    "gauge-zone-batipelagica": "Zona batipelágica",
+    "gauge-zone-abissal": "Zona abissal",
+    "gauge-zone-hadal": "Zona hadal",
+    "gauge-zone-sonar": "Sinal de sonar",
+
     // Navegação 
     "nav-home": "Home",
     "nav-sobre": "Sobre Mim",
@@ -26,17 +51,17 @@ const translationsPtBr = {
 
     // Hero Section
     "hero-badge": "Aberto a oportunidades",
-    "welcome": "<span class='gradient-text'>Bem-vindo</span> ao meu portfólio",
-    "hero-subtitle": "Desenvolvedor Back-End | Java | C# | JavaScript | Python | Ruby | SQL",
+    "hero-title": "Lucas Freitas — desenvolvo sistemas back-end.",
+    "hero-subtitle": "Desenvolvedor Back-End · Java · C# · JavaScript · Python · Ruby · SQL",
     "view-projects": "Ver Projetos",
     "contact-me": "Contate-me",
     "download-resume": "Baixar Currículo",
-    "scroll-down": "Role para baixo",
 
     // About Section
-    "about-title": "Sobre <span class='highlight'>Mim</span>",
+    "about-title": "Sobre mim",
+    "photo-caption": "fig. 01 — Lucas Freitas, Brasília (DF)",
     "about-text-1": "Estudante de Ciência da Computação apaixonado por desenvolvimento de software back-end. Tenho experiência com linguagens como Java, JavaScript, Python e Ruby, além de conhecimentos em HTML, CSS e SQL.",
-    "about-text-2": "Atualmente sou estagiário na área de desenvolvimento de software, onde eu estou estagiano na Caesb.",
+    "about-text-2": "Atualmente sou estagiário na área de desenvolvimento de software, onde eu estou estagiando na Caesb.",
     "about-location-title": "Localização",
     "about-location-desc": "Brasília, DF",
     "about-internship-title": "Estagiário",
@@ -50,7 +75,7 @@ const translationsPtBr = {
     "courses": "Cursos em Andamento",
 
     // Trajectory Section (Minha Trajetória)
-    "trajectory-title": "Minha <span class='highlight'>Trajetória</span>",
+    "trajectory-title": "Minha trajetória",
     "timeline-filter-all": "Todos os Marcos",
     "timeline-filter-edu": "Educação",
     "timeline-filter-cert": "Certificações & Cursos",
@@ -105,7 +130,7 @@ const translationsPtBr = {
     "milestone-6-d3": "Foco permanente em performance, segurança e código limpo.",
 
     // Skills Section
-    "skills-title": "Minhas <span class='highlight'>Skills</span>",
+    "skills-title": "Minhas skills",
     "programming-languages": "Linguagens de Programação",
     "web-technologies": "Tecnologias Web",
     "tools-technologies": "Ferramentas & Tecnologias",
@@ -168,7 +193,7 @@ const translationsPtBr = {
     "windows": "Windows",
 
     // Projects Section
-    "projects-title": "Meus <span class='highlight'>Projetos</span>",
+    "projects-title": "Meus projetos",
     "java-project-title": "SGC",
     "java-project-desc": "Repositório de Sistema de Gestão de Condomínios desenvolvido em Java. Projeto em desenvolvimento a fins de estudos pessoais.",
     "soccer-project-tittle": "Football Games 11",
@@ -190,7 +215,7 @@ const translationsPtBr = {
     "projects-empty": "Nenhum projeto encontrado para essa tecnologia.",
 
     // Certifications Section
-    "certifications-title": "Minha <span class='highlight'>Formação</span>",
+    "certifications-title": "Minha formação",
     "nav-certifications": "Certificados",
     "cert-1-title": "Curso de Informática",
     "cert-1-desc": "Curso de Informática onde aprendi a mexer com o Pacote Office, além de aprender a usar o Windows e o Power BI.",
@@ -210,7 +235,7 @@ const translationsPtBr = {
     "cert-4-date": "2025",
 
     // Contact Section
-    "contact-title": "Vamos <span class='highlight'>Conversar</span>",
+    "contact-title": "Entre em contato",
     "contact-text": "Estou sempre aberto a colaborações e feedback!",
     "email": "E-mail",
     "github": "GitHub",

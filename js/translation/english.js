@@ -14,6 +14,31 @@ const translationsEnUs = {
     "license-link": "MIT License",
     "faq-link": "Frequently Asked Questions (FAQ)",
 
+    // Depth markers (The Dive)
+    "depth-hero": "000 m — Epipelagic zone",
+    "depth-about": "−200 m — Mesopelagic zone",
+    "depth-trajectory": "−1,000 m — Bathypelagic zone",
+    "depth-skills": "−4,000 m — Abyssal zone",
+    "depth-certifications": "−5,000 m — Abyssal zone",
+    "depth-projects": "−6,000 m — Hadal zone",
+    "depth-contact": "Sonar ping",
+    "depth-faq": "−6,000 m — Hadal zone",
+    "depth-license": "−6,000 m — Hadal zone",
+    "depth-m1": "−1,000 m",
+    "depth-m2": "−1,400 m",
+    "depth-m3": "−1,900 m",
+    "depth-m4": "−2,400 m",
+    "depth-m5": "−3,000 m",
+    "depth-m6": "−3,600 m",
+
+    // Depth gauge
+    "gauge-zone-epipelagica": "Epipelagic zone",
+    "gauge-zone-mesopelagica": "Mesopelagic zone",
+    "gauge-zone-batipelagica": "Bathypelagic zone",
+    "gauge-zone-abissal": "Abyssal zone",
+    "gauge-zone-hadal": "Hadal zone",
+    "gauge-zone-sonar": "Sonar ping",
+
     // Navigation 
     "nav-home": "Home",
     "nav-sobre": "About Me",
@@ -26,15 +51,15 @@ const translationsEnUs = {
 
     // Hero Section
     "hero-badge": "Open to opportunities",
-    "welcome": "<span class='gradient-text'>Welcome</span> to my portfolio",
-    "hero-subtitle": "Back-End Developer | Java | C# | JavaScript | Python | Ruby | SQL",
+    "hero-title": "Lucas Freitas — I build back-end systems.",
+    "hero-subtitle": "Back-End Developer · Java · C# · JavaScript · Python · Ruby · SQL",
     "view-projects": "View Projects",
     "contact-me": "Contact Me",
     "download-resume": "Download Resume",
-    "scroll-down": "Scroll Down",
 
     // About Section
-    "about-title": "About <span class='highlight'>Me</span>",
+    "about-title": "About me",
+    "photo-caption": "fig. 01 — Lucas Freitas, Brasília (Brazil)",
     "about-text-1": "Computer Science student passionate about back-end software development. I have experience with languages like Java, JavaScript, Python and Ruby, as well as knowledge in HTML, CSS and SQL.",
     "about-text-2": "I am currently an intern in software development, where I am interning at Caesb.",
     "about-location-title": "Location",
@@ -50,7 +75,7 @@ const translationsEnUs = {
     "courses": "Courses in Progress",
 
     // Trajectory Section (My Trajectory)
-    "trajectory-title": "My <span class='highlight'>Trajectory</span>",
+    "trajectory-title": "My trajectory",
     "timeline-filter-all": "All Milestones",
     "timeline-filter-edu": "Education",
     "timeline-filter-cert": "Certifications & Courses",
@@ -105,7 +130,7 @@ const translationsEnUs = {
     "milestone-6-d3": "Focus on high performance, software security, and maintainable clean code.",
 
     // Skills Section
-    "skills-title": "My <span class='highlight'>Skills</span>",
+    "skills-title": "My skills",
     "programming-languages": "Programming Languages",
     "web-technologies": "Web Technologies",
     "tools-technologies": "Tools & Technologies",
@@ -168,7 +193,7 @@ const translationsEnUs = {
     "windows": "Windows",
 
     // Projects Section
-    "projects-title": "My <span class='highlight'>Projects</span>",
+    "projects-title": "My projects",
     "java-project-title": "CMS",
     "java-project-desc": "Condominium Management System repository developed in Java. This project is currently under development for personal study purposes.",
     "soccer-project-title": "Football Games 11",
@@ -190,7 +215,7 @@ const translationsEnUs = {
     "projects-empty": "No projects found for this technology.",
 
     // Certifications Section
-    "certifications-title": "My <span class='highlight'>Certifications</span>",
+    "certifications-title": "My certifications",
     "nav-certifications": "Certifications",
     "cert-1-title": "Computer Science Course",
     "cert-1-desc": "Computer Science course where I learned to work with the Office Suite, as well as learning to use Windows and Power BI.",
@@ -210,7 +235,7 @@ const translationsEnUs = {
     "cert-4-date": "2025",
 
     // Contact Section
-    "contact-title": "Get in <span class='highlight'>Touch</span>",
+    "contact-title": "Get in touch",
     "contact-text": "I am always open to collaborations and feedback!",
     "email": "Email",
     "github": "GitHub",
