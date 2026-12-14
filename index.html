@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta name="color-scheme" content="dark light" />
+        <meta name="color-scheme" content="dark" />
         <meta name="theme-color" content="#0A2A40" />
         <meta name="description" content="Portfólio de Lucas Freitas — desenvolvedor back-end (Java, C#, JavaScript, Python, Ruby e SQL). Projetos, certificações e formas de contato." />
         <meta name="author" content="Lucas Freitas" />
@@ -90,10 +90,6 @@
                         </div>
                     </div>
 
-                    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Alternar tema" title="Alternar tema">
-                        <i class="fas fa-moon" aria-hidden="true"></i>
-                    </button>
-
                     <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menu" aria-controls="nav-menu" aria-expanded="false">
                         <i class="fas fa-bars" aria-hidden="true"></i>
                     </button>
@@ -103,15 +99,17 @@
 
         <main>
             <section id="home-section" class="hero zona reveal" data-profundidade="0" data-zona="epipelagica">
+                <div class="superficie" aria-hidden="true"></div>
+
                 <div class="raios" aria-hidden="true">
                     <span></span><span></span><span></span><span></span><span></span>
                 </div>
 
                 <div class="criatura criatura-baleia" data-parallax="0.04" aria-hidden="true">
                     <svg viewBox="0 0 1000 400" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-                        <path class="silhueta" d="M190,134 q15.2,-12.5 34.5,-16 q15.2,-12.5 34.5,-16 q15.2,-12.5 34.5,-16 q15.2,-12.5 34.5,-16 q15.2,-12.5 34.5,-16 q15.2,-12.5 34.5,-16 q15.2,-12.5 34.5,-16 q15.2,-12.5 34.5,-16 C476,2 484,10 474,18 C400,60 310,108 256,128 Z" />
-                        <path class="silhueta" d="M190,266 q15.2,12.5 34.5,16 q15.2,12.5 34.5,16 q15.2,12.5 34.5,16 q15.2,12.5 34.5,16 q15.2,12.5 34.5,16 q15.2,12.5 34.5,16 q15.2,12.5 34.5,16 q15.2,12.5 34.5,16 C476,398 484,390 474,382 C400,340 310,292 256,272 Z" />
-                        <path class="silhueta" d="M772,194 C800,170 828,110 852,58 q6.5,11.5 5,23 q6.5,11.5 5,23 q6.5,11.5 5,23 q6.5,11.5 5,23 q6.5,11.5 5,23 q6.5,11.5 5,23 L876,200 L882,204 q1.5,11.5 -5,23 q1.5,11.5 -5,23 q1.5,11.5 -5,23 q1.5,11.5 -5,23 q1.5,11.5 -5,23 q1.5,11.5 -5,23 C828,290 800,230 772,206 Z" />
+                        <path class="silhueta baleia-nadadeira-sup" d="M190,134 q15.2,-12.5 34.5,-16 q15.2,-12.5 34.5,-16 q15.2,-12.5 34.5,-16 q15.2,-12.5 34.5,-16 q15.2,-12.5 34.5,-16 q15.2,-12.5 34.5,-16 q15.2,-12.5 34.5,-16 q15.2,-12.5 34.5,-16 C476,2 484,10 474,18 C400,60 310,108 256,128 Z" />
+                        <path class="silhueta baleia-nadadeira-inf" d="M190,266 q15.2,12.5 34.5,16 q15.2,12.5 34.5,16 q15.2,12.5 34.5,16 q15.2,12.5 34.5,16 q15.2,12.5 34.5,16 q15.2,12.5 34.5,16 q15.2,12.5 34.5,16 q15.2,12.5 34.5,16 C476,398 484,390 474,382 C400,340 310,292 256,272 Z" />
+                        <path class="silhueta baleia-cauda" d="M772,194 C800,170 828,110 852,58 q6.5,11.5 5,23 q6.5,11.5 5,23 q6.5,11.5 5,23 q6.5,11.5 5,23 q6.5,11.5 5,23 q6.5,11.5 5,23 L876,200 L882,204 q1.5,11.5 -5,23 q1.5,11.5 -5,23 q1.5,11.5 -5,23 q1.5,11.5 -5,23 q1.5,11.5 -5,23 q1.5,11.5 -5,23 C828,290 800,230 772,206 Z" />
                         <path class="silhueta" d="M40,200 C40,168 72,146 122,138 C210,124 300,124 385,131 C490,140 610,166 700,186 C735,193 755,195 772,195 L772,205 C755,205 735,207 700,214 C610,234 490,260 385,269 C300,276 210,276 122,262 C72,254 40,232 40,200 Z" />
                         <path d="M102,159.2 C160,149.6 280,154.4 410,183.2" />
                         <path d="M99,169.4 C160,162.2 280,165.8 410,187.4" />
@@ -161,8 +159,9 @@
             <section id="about-section" class="section about zona reveal" data-profundidade="200" data-zona="mesopelagica">
                 <div class="criatura criatura-tubarao" data-parallax="0.05" aria-hidden="true">
                     <svg viewBox="0 0 800 300" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                        <g class="tubarao-corpo">
                         <path d="M12,150 C40,136 100,120 180,113 C250,107 300,104 335,104 C345,82 358,58 372,42 C377,37 384,39 384,46 C385,70 392,92 410,107 C480,114 550,124 600,130 C604,124 608,118 614,114 C614,122 616,128 622,133 C632,136 640,138 650,140 C690,128 740,90 788,42 C793,37 798,42 794,48 C770,92 745,128 712,150 C735,166 752,186 762,206 C764,213 757,214 752,208 C732,188 700,170 652,162 C640,163 630,165 620,166 C624,174 628,180 630,188 C618,182 606,174 596,170 C560,176 530,181 500,184 C504,192 506,200 510,208 C496,202 484,194 474,188 C400,192 300,196 220,190 C150,184 60,168 12,150 Z" />
-                        <path d="M168,182 C200,206 245,246 305,282 C311,286 307,291 300,288 C262,268 228,236 205,190" />
+                        <path class="tubarao-peitoral" d="M168,182 C200,206 245,246 305,282 C311,286 307,291 300,288 C262,268 228,236 205,190" />
                         <circle cx="72" cy="140" r="5" />
                         <circle cx="72" cy="140" r="1.6" fill="currentColor" />
                         <path d="M122,132 C119,145 119,158 122,170" />
@@ -173,6 +172,7 @@
                         <path d="M44,162 C62,170 84,172 104,168" />
                         <path d="M34,146 c4,-2 8,-2 12,0" />
                         <path class="tracejado" d="M100,146 C260,140 460,144 650,150" />
+                        </g>
                     </svg>
                 </div>
 
@@ -291,28 +291,32 @@
                     <div class="timeline-tree">
                         <div class="criatura criatura-lula" data-parallax="0.03" aria-hidden="true">
                             <svg class="lula-corpo" viewBox="0 0 640 220" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-                                <path d="M14,110 C40,100 120,86 200,80 C260,76 310,76 332,80 L334,140 C310,144 260,144 200,140 C120,134 40,120 14,110 Z" />
-                                <path d="M96,97 C76,82 46,72 22,80 C15,90 13,100 15,108" />
-                                <path d="M96,123 C76,138 46,148 22,140 C15,130 13,120 15,112" />
-                                <path class="tracejado" d="M30,110 C120,108 240,108 326,110" />
-                                <path d="M332,80 q4,6 0,12 q4,6 0,12 q4,6 0,12 q4,6 0,12 q4,6 0,12" />
+                                <g class="lula-manto">
+                                    <path d="M14,110 C40,100 120,86 200,80 C260,76 310,76 332,80 L334,140 C310,144 260,144 200,140 C120,134 40,120 14,110 Z" />
+                                    <path d="M96,97 C76,82 46,72 22,80 C15,90 13,100 15,108" />
+                                    <path d="M96,123 C76,138 46,148 22,140 C15,130 13,120 15,112" />
+                                    <path class="tracejado" d="M30,110 C120,108 240,108 326,110" />
+                                    <path d="M332,80 q4,6 0,12 q4,6 0,12 q4,6 0,12 q4,6 0,12 q4,6 0,12" />
+                                </g>
                                 <path d="M334,86 C352,82 374,84 392,92 C404,98 410,104 412,110 C410,116 404,122 392,128 C374,136 352,138 334,134" />
                                 <circle cx="364" cy="106" r="12" />
                                 <circle cx="364" cy="106" r="5" />
                                 <path d="M348,100 C356,90 372,90 380,98" />
                                 <path d="M338,132 C346,146 362,150 374,142" />
-                                <path d="M406,95 C440,70 480,46 540,28" />
-                                <path d="M408,99 C462,80 524,66 596,52" />
-                                <path d="M410,103 C470,92 534,86 608,78" />
-                                <path d="M412,106 C478,102 544,100 616,96" />
-                                <path d="M412,114 C476,120 544,126 612,130" />
-                                <path d="M411,118 C468,132 528,146 600,156" />
-                                <path d="M409,122 C458,142 506,162 570,182" />
-                                <path d="M406,126 C440,152 478,178 528,204" />
-                                <path class="ventosas" d="M420,103 C482,99 546,97 612,93" />
-                                <path class="ventosas" d="M420,117 C480,123 546,129 608,133" />
+                                <g class="lula-bracos">
+                                    <path d="M406,95 C440,70 480,46 540,28" />
+                                    <path d="M408,99 C462,80 524,66 596,52" />
+                                    <path d="M410,103 C470,92 534,86 608,78" />
+                                    <path d="M412,106 C478,102 544,100 616,96" />
+                                    <path d="M412,114 C476,120 544,126 612,130" />
+                                    <path d="M411,118 C468,132 528,146 600,156" />
+                                    <path d="M409,122 C458,142 506,162 570,182" />
+                                    <path d="M406,126 C440,152 478,178 528,204" />
+                                    <path class="ventosas" d="M420,103 C482,99 546,97 612,93" />
+                                    <path class="ventosas" d="M420,117 C480,123 546,129 608,133" />
+                                    <path d="M408,124 C428,160 448,190 470,206 C478,212 490,216 502,218 C496,212 484,206 474,202" />
+                                </g>
                                 <path d="M412,110 C470,110 540,112 640,112" />
-                                <path d="M408,124 C428,160 448,190 470,206 C478,212 490,216 502,218 C496,212 484,206 474,202" />
                             </svg>
                             <div class="lula-tentaculo">
                                 <svg viewBox="0 0 54 1000" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" focusable="false">
@@ -554,21 +558,23 @@
                 <div class="criatura criatura-dumbo" data-parallax="0.06" aria-hidden="true">
                     <svg viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" focusable="false">
                         <path d="M72,124 C70,70 98,34 120,34 C142,34 170,70 168,124" />
-                        <path d="M80,84 C60,64 40,64 34,78 C30,90 48,98 76,98" />
-                        <path d="M160,84 C180,64 200,64 206,78 C210,90 192,98 164,98" />
+                        <path class="dumbo-orelha-esq" d="M80,84 C60,64 40,64 34,78 C30,90 48,98 76,98" />
+                        <path class="dumbo-orelha-dir" d="M160,84 C180,64 200,64 206,78 C210,90 192,98 164,98" />
                         <circle cx="103" cy="104" r="6" />
                         <circle cx="103" cy="104" r="2" />
                         <circle cx="137" cy="104" r="6" />
                         <circle cx="137" cy="104" r="2" />
-                        <path d="M72,124 C56,150 36,176 18,200 Q35,190 52,212 Q69,192 86,214 Q103,194 120,216 Q137,194 154,214 Q171,192 188,212 Q205,190 222,200 C204,176 184,150 168,124" />
-                        <path d="M108,128 C90,160 66,190 52,212" />
-                        <path d="M114,130 C104,165 92,195 86,214" />
-                        <path d="M120,130 C120,170 120,195 120,216" />
-                        <path d="M126,130 C136,165 148,195 154,214" />
-                        <path d="M132,128 C150,160 174,190 188,212" />
-                        <path class="ventosas" d="M112,140 C97,166 77,192 62,206" />
-                        <path class="ventosas" d="M124,140 C124,172 124,192 124,208" />
-                        <path class="ventosas" d="M136,140 C152,166 170,190 180,204" />
+                        <g class="dumbo-membrana">
+                            <path d="M72,124 C56,150 36,176 18,200 Q35,190 52,212 Q69,192 86,214 Q103,194 120,216 Q137,194 154,214 Q171,192 188,212 Q205,190 222,200 C204,176 184,150 168,124" />
+                            <path d="M108,128 C90,160 66,190 52,212" />
+                            <path d="M114,130 C104,165 92,195 86,214" />
+                            <path d="M120,130 C120,170 120,195 120,216" />
+                            <path d="M126,130 C136,165 148,195 154,214" />
+                            <path d="M132,128 C150,160 174,190 188,212" />
+                            <path class="ventosas" d="M112,140 C97,166 77,192 62,206" />
+                            <path class="ventosas" d="M124,140 C124,172 124,192 124,208" />
+                            <path class="ventosas" d="M136,140 C152,166 170,190 180,204" />
+                        </g>
                     </svg>
                 </div>
 
@@ -633,46 +639,90 @@
                             <div class="subcategory">
                                 <h4 class="subcategory-title" data-key="ides-title">IDEs</h4>
                                 <ul class="skills-grid">
-                                    <li class="tool-card" data-tool="jet-brains"><span class="tool-name" data-key="jet-brains">JetBrains</span></li>
-                                    <li class="tool-card" data-tool="pycharm"><span class="tool-name" data-key="pycharm">PyCharm</span></li>
-                                    <li class="tool-card" data-tool="intellij"><span class="tool-name" data-key="intellij">IntelliJ</span></li>
-                                    <li class="tool-card" data-tool="rubymine"><span class="tool-name" data-key="rubymine">RubyMine</span></li>
-                                    <li class="tool-card" data-tool="rider"><span class="tool-name" data-key="rider">Rider</span></li>
-                                    <li class="tool-card" data-tool="data-grip"><span class="tool-name" data-key="data-grip">DataGrip</span></li>
-                                    <li class="tool-card" data-tool="android-studio"><span class="tool-name" data-key="android-studio">Android Studio</span></li>
-                                    <li class="tool-card" data-tool="antigravity"><span class="tool-name" data-key="antigravity">Antigravity</span></li>
-                                    <li class="tool-card" data-tool="vs-code"><span class="tool-name" data-key="vs-code">VS Code</span></li>
-                                    <li class="tool-card" data-tool="visual-studio"><span class="tool-name" data-key="visual-studio">Visual Studio</span></li>
-                                    <li class="tool-card" data-tool="ssms"><span class="tool-name" data-key="ssms">SSMS</span></li>
-                                    <li class="tool-card" data-tool="pgadmin4"><span class="tool-name" data-key="pgadmin4">PGAdmin4</span></li>
+                                    <li class="tool-card" data-tool="jet-brains">
+                                        <span class="tool-name" data-key="jet-brains">JetBrains</span>
+                                    </li>
+                                    <li class="tool-card" data-tool="pycharm">
+                                        <span class="tool-name" data-key="pycharm">PyCharm</span>
+                                    </li>
+                                    <li class="tool-card" data-tool="intellij">
+                                        <span class="tool-name" data-key="intellij">IntelliJ</span>
+                                    </li>
+                                    <li class="tool-card" data-tool="rubymine">
+                                        <span class="tool-name" data-key="rubymine">RubyMine</span>
+                                    </li>
+                                    <li class="tool-card" data-tool="rider">
+                                        <span class="tool-name" data-key="rider">Rider</span>
+                                    </li>
+                                    <li class="tool-card" data-tool="data-grip">
+                                        <span class="tool-name" data-key="data-grip">DataGrip</span>
+                                    </li>
+                                    <li class="tool-card" data-tool="android-studio">
+                                        <span class="tool-name" data-key="android-studio">Android Studio</span>
+                                    </li>
+                                    <li class="tool-card" data-tool="antigravity">
+                                        <span class="tool-name" data-key="antigravity">Antigravity</span>
+                                    </li>
+                                    <li class="tool-card" data-tool="vs-code">
+                                        <span class="tool-name" data-key="vs-code">VS Code</span>
+                                    </li>
+                                    <li class="tool-card" data-tool="visual-studio">
+                                        <span class="tool-name" data-key="visual-studio">Visual Studio</span>
+                                    </li>
+                                    <li class="tool-card" data-tool="ssms">
+                                        <span class="tool-name" data-key="ssms">SSMS</span>
+                                    </li>
+                                    <li class="tool-card" data-tool="pgadmin4">
+                                        <span class="tool-name" data-key="pgadmin4">PGAdmin4</span>
+                                    </li>
                                 </ul>
                             </div>
 
                             <div class="subcategory">
                                 <h4 class="subcategory-title" data-key="version-control-title">Versionamento e Colaborações</h4>
                                 <ul class="skills-grid">
-                                    <li class="tool-card" data-tool="git"><span class="tool-name" data-key="git">Git</span></li>
-                                    <li class="tool-card" data-tool="github"><span class="tool-name" data-key="github">GitHub</span></li>
-                                    <li class="tool-card" data-tool="gitlab"><span class="tool-name" data-key="gitlab">GitLab</span></li>
-                                    <li class="tool-card" data-tool="subversion"><span class="tool-name" data-key="subversion">Subversion</span></li>
-                                    <li class="tool-card" data-tool="tortoisesvn"><span class="tool-name" data-key="tortoisesvn">TortoiseSVN</span></li>
+                                    <li class="tool-card" data-tool="git">
+                                        <span class="tool-name" data-key="git">Git</span>
+                                    </li>
+                                    <li class="tool-card" data-tool="github">
+                                        <span class="tool-name" data-key="github">GitHub</span>
+                                    </li>
+                                    <li class="tool-card" data-tool="gitlab">
+                                        <span class="tool-name" data-key="gitlab">GitLab</span>
+                                    </li>
+                                    <li class="tool-card" data-tool="subversion">
+                                        <span class="tool-name" data-key="subversion">Subversion</span>
+                                    </li>
+                                    <li class="tool-card" data-tool="tortoisesvn">
+                                        <span class="tool-name" data-key="tortoisesvn">TortoiseSVN</span>
+                                    </li>
                                 </ul>
                             </div>
 
                             <div class="subcategory">
                                 <h4 class="subcategory-title" data-key="office-title">Office</h4>
                                 <ul class="skills-grid">
-                                    <li class="tool-card" data-tool="word"><span class="tool-name" data-key="word">Word</span></li>
-                                    <li class="tool-card" data-tool="power-point"><span class="tool-name" data-key="power-point">PowerPoint</span></li>
-                                    <li class="tool-card" data-tool="excel"><span class="tool-name" data-key="excel">Excel</span></li>
-                                    <li class="tool-card" data-tool="power-bi"><span class="tool-name" data-key="power-bi">Power BI</span></li>
+                                    <li class="tool-card" data-tool="word">
+                                        <span class="tool-name" data-key="word">Word</span>
+                                    </li>
+                                    <li class="tool-card" data-tool="power-point">
+                                        <span class="tool-name" data-key="power-point">PowerPoint</span>
+                                    </li>
+                                    <li class="tool-card" data-tool="excel">
+                                        <span class="tool-name" data-key="excel">Excel</span>
+                                    </li>
+                                    <li class="tool-card" data-tool="power-bi">
+                                        <span class="tool-name" data-key="power-bi">Power BI</span>
+                                    </li>
                                 </ul>
                             </div>
 
                             <div class="subcategory">
                                 <h4 class="subcategory-title" data-key="operating-systems">Sistemas Operacionais</h4>
                                 <ul class="skills-grid">
-                                    <li class="tool-card" data-tool="windows"><span class="tool-name" data-key="windows">Windows</span></li>
+                                    <li class="tool-card" data-tool="windows">
+                                        <span class="tool-name" data-key="windows">Windows</span>
+                                    </li>
                                 </ul>
                             </div>
                         </div>
@@ -683,7 +733,9 @@
             <section id="certifications-section" class="section certifications zona reveal" data-profundidade="5000" data-zona="abissal">
                 <div class="container">
                     <div class="secao-cabecalho">
-                        <p class="marcador-profundidade"><span data-key="depth-certifications">−5.000 m — Zona abissal</span></p>
+                        <p class="marcador-profundidade">
+                            <span data-key="depth-certifications">−5.000 m — Zona abissal</span>
+                        </p>
                         <p class="section-eyebrow" data-key="eyebrow-certifications">Formação contínua</p>
                     </div>
                     <h2 class="section-title" data-key="certifications-title">Minha formação</h2>
@@ -740,28 +792,34 @@
                                 <feGaussianBlur stdDeviation="3" />
                             </filter>
                         </defs>
-                        <path class="sino-brilho" filter="url(#brilho-sino)" d="M30,132 C30,62 78,22 130,22 C182,22 230,62 230,132" />
-                        <path d="M30,132 C30,62 78,22 130,22 C182,22 230,62 230,132 q-12.5,12 -25,0 q-12.5,12 -25,0 q-12.5,12 -25,0 q-12.5,12 -25,0 q-12.5,12 -25,0 q-12.5,12 -25,0 q-12.5,12 -25,0 q-12.5,12 -25,0 Z" />
-                        <path d="M52,130 C56,84 90,54 130,52 C170,54 204,84 208,130" />
-                        <path d="M130,26 C118,60 96,98 80,130" />
-                        <path d="M130,26 C126,60 116,98 110,130" />
-                        <path d="M130,26 C134,60 144,98 150,130" />
-                        <path d="M130,26 C142,60 164,98 180,130" />
-                        <path d="M96,100 c-4,-12 8,-20 16,-12" />
-                        <path d="M122,86 c2,-10 16,-10 18,0" />
-                        <path d="M148,90 c6,-10 18,-4 16,8" />
-                        <path d="M118,138 C108,190 128,240 114,300 C102,350 122,390 110,440" />
-                        <path d="M126,138 C124,196 138,250 128,310 C120,360 136,410 128,470" />
-                        <path d="M136,138 C146,192 128,248 142,306 C152,352 134,396 148,450" />
-                        <path d="M144,138 C160,186 150,236 162,290 C170,330 158,370 166,410" />
-                        <path d="M112,160 q-7,6 0,12 q-7,6 0,12 q-7,6 0,12 q-7,6 0,12 q-7,6 0,12 q-7,6 0,12 q-7,6 0,12 q-7,6 0,12 q-7,6 0,12 q-7,6 0,12" />
-                        <path d="M152,160 q7,6 0,12 q7,6 0,12 q7,6 0,12 q7,6 0,12 q7,6 0,12 q7,6 0,12 q7,6 0,12 q7,6 0,12" />
-                        <path d="M42,136 C36,250 50,380 38,540" />
-                        <path d="M67,138 C62,260 74,400 64,530" />
-                        <path d="M92,138 C90,250 98,360 88,500" />
-                        <path d="M168,138 C170,250 160,360 172,500" />
-                        <path d="M193,138 C198,260 186,400 196,530" />
-                        <path d="M218,136 C224,250 210,380 222,540" />
+                        <g class="agua-viva-sino">
+                            <path class="sino-brilho" filter="url(#brilho-sino)" d="M30,132 C30,62 78,22 130,22 C182,22 230,62 230,132" />
+                            <path d="M30,132 C30,62 78,22 130,22 C182,22 230,62 230,132 q-12.5,12 -25,0 q-12.5,12 -25,0 q-12.5,12 -25,0 q-12.5,12 -25,0 q-12.5,12 -25,0 q-12.5,12 -25,0 q-12.5,12 -25,0 q-12.5,12 -25,0 Z" />
+                            <path d="M52,130 C56,84 90,54 130,52 C170,54 204,84 208,130" />
+                            <path d="M130,26 C118,60 96,98 80,130" />
+                            <path d="M130,26 C126,60 116,98 110,130" />
+                            <path d="M130,26 C134,60 144,98 150,130" />
+                            <path d="M130,26 C142,60 164,98 180,130" />
+                            <path d="M96,100 c-4,-12 8,-20 16,-12" />
+                            <path d="M122,86 c2,-10 16,-10 18,0" />
+                            <path d="M148,90 c6,-10 18,-4 16,8" />
+                        </g>
+                        <g class="agua-viva-bracos">
+                            <path d="M118,138 C108,190 128,240 114,300 C102,350 122,390 110,440" />
+                            <path d="M126,138 C124,196 138,250 128,310 C120,360 136,410 128,470" />
+                            <path d="M136,138 C146,192 128,248 142,306 C152,352 134,396 148,450" />
+                            <path d="M144,138 C160,186 150,236 162,290 C170,330 158,370 166,410" />
+                            <path d="M112,160 q-7,6 0,12 q-7,6 0,12 q-7,6 0,12 q-7,6 0,12 q-7,6 0,12 q-7,6 0,12 q-7,6 0,12 q-7,6 0,12 q-7,6 0,12 q-7,6 0,12" />
+                            <path d="M152,160 q7,6 0,12 q7,6 0,12 q7,6 0,12 q7,6 0,12 q7,6 0,12 q7,6 0,12 q7,6 0,12 q7,6 0,12" />
+                        </g>
+                        <g class="agua-viva-tentaculos">
+                            <path d="M42,136 C36,250 50,380 38,540" />
+                            <path d="M67,138 C62,260 74,400 64,530" />
+                            <path d="M92,138 C90,250 98,360 88,500" />
+                            <path d="M168,138 C170,250 160,360 172,500" />
+                            <path d="M193,138 C198,260 186,400 196,530" />
+                            <path d="M218,136 C224,250 210,380 222,540" />
+                        </g>
                     </svg>
                 </div>
 

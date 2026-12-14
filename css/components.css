@@ -68,11 +68,12 @@
 }
 
 .seta {
+    display: inline-block;
     font-family: var(--fonte-mono);
+    transition: transform 250ms var(--ease-out);
 }
 
 /* --- CONTROLES DA NAVBAR --- */
-.theme-toggle,
 .menu-toggle {
     display: inline-grid;
     place-items: center;
@@ -87,7 +88,6 @@
         border-color 200ms var(--ease-out);
 }
 
-.theme-toggle:hover,
 .menu-toggle:hover {
     color: var(--biolum);
     border-color: var(--biolum);
@@ -126,6 +126,11 @@
 
 .current-language i {
     font-size: 0.5625rem;
+    transition: transform 300ms var(--ease-out);
+}
+
+.language-selector-custom.open .current-language i {
+    transform: rotate(180deg);
 }
 
 .flag-img {
@@ -485,18 +490,30 @@
 .skill-card,
 .tool-card {
     display: flex;
-    align-items: baseline;
-    gap: 10px;
+    align-items: center;
+    gap: 12px;
     padding: 15px 18px;
+    color: var(--texto-2);
     border-top: 1px solid var(--linha);
     border-right: 1px solid var(--linha);
+    transition: color 200ms var(--ease-out);
 }
 
+/* Ícone monocromático: a máscara recorta o logo e a cor vem do texto */
 .skill-card::before,
 .tool-card::before {
-    content: "·";
-    font-family: var(--fonte-mono);
-    color: var(--texto-2);
+    content: "";
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    background-color: currentColor;
+    -webkit-mask: var(--icone) center / contain no-repeat;
+    mask: var(--icone) center / contain no-repeat;
+}
+
+.skill-card:hover,
+.tool-card:hover {
+    color: var(--biolum);
 }
 
 .skill-name,
@@ -505,6 +522,51 @@
     font-weight: 400;
     color: var(--texto);
 }
+
+/* --- ÍCONES (Devicon "plain" + desenhos próprios onde não há ícone oficial) --- */
+[data-tech="python"] { --icone: url("https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-plain.svg"); }
+[data-tech="java"] { --icone: url("https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-plain.svg"); }
+[data-tech="csharp"] { --icone: url("https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/csharp/csharp-plain.svg"); }
+[data-tech="ruby"] { --icone: url("https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/ruby/ruby-plain.svg"); }
+[data-tech="javascript"] { --icone: url("https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-plain.svg"); }
+[data-tech="html"] { --icone: url("https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-plain.svg"); }
+[data-tech="css"] { --icone: url("https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-plain.svg"); }
+[data-tech="sqlserver"],
+[data-tool="ssms"] { --icone: url("https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/microsoftsqlserver/microsoftsqlserver-plain.svg"); }
+[data-tech="sqlite"] { --icone: url("https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlite/sqlite-plain.svg"); }
+[data-tech="spring-boot"] { --icone: url("https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg"); }
+[data-tech="dotnet"] { --icone: url("https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dotnetcore/dotnetcore-plain.svg"); }
+[data-tech="rails"] { --icone: url("https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/rails/rails-plain.svg"); }
+[data-tech="django"] { --icone: url("https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg"); }
+[data-tech="nodejs"] { --icone: url("https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-plain.svg"); }
+[data-tech="react"] { --icone: url("https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg"); }
+[data-tech="vite"] { --icone: url("https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitejs/vitejs-plain.svg"); }
+[data-tech="nextjs"] { --icone: url("https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-plain.svg"); }
+[data-tool="jet-brains"] { --icone: url("https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jetbrains/jetbrains-plain.svg"); }
+[data-tool="pycharm"] { --icone: url("https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pycharm/pycharm-plain.svg"); }
+[data-tool="intellij"] { --icone: url("https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/intellij/intellij-plain.svg"); }
+[data-tool="rubymine"] { --icone: url("https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/rubymine/rubymine-plain.svg"); }
+[data-tool="rider"] { --icone: url("https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/rider/rider-plain.svg"); }
+[data-tool="data-grip"] { --icone: url("https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/datagrip/datagrip-plain.svg"); }
+[data-tool="android-studio"] { --icone: url("https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/androidstudio/androidstudio-plain.svg"); }
+[data-tool="antigravity"] { --icone: url("https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/antigravity/antigravity-plain.svg"); }
+[data-tool="vs-code"] { --icone: url("https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-plain.svg"); }
+[data-tool="visual-studio"] { --icone: url("https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/visualstudio/visualstudio-plain.svg"); }
+[data-tool="pgadmin4"] { --icone: url("https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-plain.svg"); }
+[data-tool="git"] { --icone: url("https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-plain.svg"); }
+[data-tool="github"] { --icone: url("https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg"); }
+[data-tool="gitlab"] { --icone: url("https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/gitlab/gitlab-plain.svg"); }
+[data-tool="subversion"] { --icone: url("https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/subversion/subversion-original.svg"); }
+[data-tool="tortoisesvn"] { --icone: url("https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tortoisegit/tortoisegit-plain.svg"); }
+[data-tool="windows"] { --icone: url("https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/windows8/windows8-original.svg"); }
+
+/* Desenhos próprios (sem ícone no Devicon) */
+[data-tech="xhtml"] { --icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16'/%3E%3C/svg%3E"); }
+[data-tech="sql"] { --icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='12' cy='5.5' rx='7' ry='2.5'/%3E%3Cpath d='M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5'/%3E%3C/svg%3E"); }
+[data-tool="word"] { --icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3Cpath d='M7 8l1.8 8 3.2-6 3.2 6L17 8'/%3E%3C/svg%3E"); }
+[data-tool="power-point"] { --icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3Cpath d='M9 17V7h3.5a3 3 0 010 6H9'/%3E%3C/svg%3E"); }
+[data-tool="excel"] { --icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3Cpath d='M8 8l8 8M16 8l-8 8'/%3E%3C/svg%3E"); }
+[data-tool="power-bi"] { --icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='4' y='13' width='4' height='8' rx='1'/%3E%3Crect x='10' y='8' width='4' height='13' rx='1'/%3E%3Crect x='16' y='3' width='4' height='18' rx='1'/%3E%3C/svg%3E"); }
 
 /* --- CERTIFICADOS --- */
 .certification-card {
@@ -644,6 +706,21 @@
     text-decoration-color: var(--biolum);
 }
 
+/* Setas: deslizam uma vez no hover e voltam ao sair (→ avança, ↗ aponta para fora) */
+.project-details-btn:hover .seta,
+.project-details-btn:focus-visible .seta {
+    transform: translateX(4px);
+}
+
+.project-code-link:hover .seta,
+.project-code-link:focus-visible .seta,
+.other-projects-link:hover .seta,
+.other-projects-link:focus-visible .seta,
+.modal-footer .btn:hover .seta,
+.modal-footer .btn:focus-visible .seta {
+    transform: translate(3px, -3px);
+}
+
 .projects-empty {
     padding: 32px 0;
     font-family: var(--fonte-mono);
@@ -773,10 +850,6 @@ a.contact-method:hover p {
     color: #F2A7A0;
 }
 
-body.light-theme .form-status.is-error {
-    color: #9E2A1F;
-}
-
 .contact-form .btn {
     align-self: flex-start;
 }
@@ -805,10 +878,6 @@ body.light-theme .form-status.is-error {
     position: absolute;
     inset: 0;
     background: rgba(2, 6, 12, 0.8);
-}
-
-body.light-theme .modal-backdrop {
-    background: rgba(15, 42, 61, 0.4);
 }
 
 .modal-content {
@@ -1075,18 +1144,60 @@ body.light-theme .modal-backdrop {
 }
 
 .faq-toggle-icon {
+    display: inline-block;
     flex-shrink: 0;
     font-family: var(--fonte-mono);
     font-size: 1rem;
     color: var(--texto-2);
+    transition:
+        transform 350ms var(--ease-out),
+        color 200ms var(--ease-out);
 }
 
 .faq-toggle-icon::before {
     content: "+";
 }
 
+.faq-item.is-open .faq-toggle-icon {
+    color: var(--biolum);
+    transform: rotate(180deg);
+}
+
 .faq-item.is-open .faq-toggle-icon::before {
     content: "−";
+}
+
+/* Abertura do card: a resposta desdobra e o conteúdo surge em sequência */
+.faq-item.is-open .faq-answer {
+    overflow: hidden;
+    animation: faq-desdobrar 550ms var(--ease-out);
+}
+
+.faq-item.is-open .faq-answer-inner > * {
+    animation: revelar 450ms var(--ease-out) both;
+}
+
+.faq-item.is-open .faq-answer-inner > :nth-child(1) { animation-delay: 80ms; }
+.faq-item.is-open .faq-answer-inner > :nth-child(2) { animation-delay: 160ms; }
+.faq-item.is-open .faq-answer-inner > :nth-child(3) { animation-delay: 240ms; }
+
+.faq-item.is-open .faq-points li {
+    animation: revelar 400ms var(--ease-out) both;
+}
+
+.faq-item.is-open .faq-points li:nth-child(1) { animation-delay: 220ms; }
+.faq-item.is-open .faq-points li:nth-child(2) { animation-delay: 280ms; }
+.faq-item.is-open .faq-points li:nth-child(3) { animation-delay: 340ms; }
+.faq-item.is-open .faq-points li:nth-child(4) { animation-delay: 400ms; }
+
+@keyframes faq-desdobrar {
+    from {
+        max-height: 0;
+    }
+
+    to {
+        max-height: 640px;
+    }
 }
 
 .faq-answer-inner {

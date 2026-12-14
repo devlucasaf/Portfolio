@@ -138,9 +138,69 @@ main {
     padding-block: 120px 128px;
 }
 
-.section > .container {
+.section > .container,
+.zona > .container {
     position: relative;
     z-index: 1;
+}
+
+/* --- ÁGUA EM MOVIMENTO: correntes de luz difusa em cada zona --- */
+.zona::before {
+    content: "";
+    position: absolute;
+    inset: -15%;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(42% 30% at 22% 30%, rgba(108, 212, 207, 0.05), transparent 70%),
+        radial-gradient(38% 26% at 78% 68%, rgba(220, 231, 234, 0.035), transparent 70%),
+        radial-gradient(30% 22% at 50% 95%, rgba(47, 143, 157, 0.05), transparent 70%);
+    animation: corrente 38s ease-in-out infinite alternate;
+}
+
+.about.zona::before { animation-delay: -9s; }
+.trajectory.zona::before { animation-delay: -21s; animation-duration: 44s; }
+.skills.zona::before { animation-delay: -5s; }
+.certifications.zona::before { animation-delay: -30s; animation-duration: 46s; }
+.projects.zona::before { animation-delay: -14s; }
+.contact.zona::before { animation-delay: -26s; animation-duration: 50s; }
+
+@keyframes corrente {
+    from {
+        transform: translate3d(-3%, 2%, 0) rotate(0deg);
+    }
+
+    to {
+        transform: translate3d(3%, -2%, 0) rotate(2deg);
+    }
+}
+
+/* Superfície do mar vista de baixo (topo do hero) */
+.superficie {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 0;
+    height: 48px;
+    opacity: 0.3;
+    pointer-events: none;
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='48'%3E%3Cpath d='M0 20 Q40 12 80 20 T160 20' fill='none' stroke='%23DCE7EA' stroke-width='1'/%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='230' height='48'%3E%3Cpath d='M0 30 Q57.5 25 115 30 T230 30' fill='none' stroke='%23DCE7EA' stroke-opacity='0.6' stroke-width='1'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-size: 160px 48px, 230px 48px;
+    animation: ondular 16s linear infinite;
+}
+
+@keyframes ondular {
+    from {
+        background-position: 0 0, 0 0;
+    }
+
+    to {
+        background-position: 160px 0, -230px 0;
+    }
 }
 
 /* --- CABEÇALHO DE SEÇÃO --- */
@@ -300,10 +360,12 @@ main {
 @keyframes oscilar-raio {
     from {
         opacity: 0.45;
+        translate: -1.5vw 0;
     }
 
     to {
         opacity: 1;
+        translate: 1.5vw 0;
     }
 }
 
@@ -342,7 +404,11 @@ main {
     stroke-dasharray: 2 6;
 }
 
-/* Baleia-jubarte vista de baixo — hero */
+.criatura svg g,
+.criatura svg path {
+    transform-box: view-box;
+}
+
 .criatura-baleia {
     top: 2%;
     right: -30%;
@@ -351,6 +417,62 @@ main {
 
 .criatura-baleia svg {
     transform: rotate(-17deg);
+    animation: baleia-deslizar 30s ease-in-out infinite alternate;
+}
+
+.baleia-nadadeira-sup {
+    transform-origin: 222px 130px;
+    animation: nadadeira-sup 8s ease-in-out infinite alternate;
+}
+
+.baleia-nadadeira-inf {
+    transform-origin: 222px 270px;
+    animation: nadadeira-inf 8s ease-in-out infinite alternate;
+}
+
+.baleia-cauda {
+    transform-origin: 772px 200px;
+    animation: cauda-baleia 5.5s ease-in-out infinite alternate;
+}
+
+@keyframes baleia-deslizar {
+    from {
+        transform: rotate(-17deg) translate(0, 0);
+    }
+
+    to {
+        transform: rotate(-13deg) translate(-48px, 16px);
+    }
+}
+
+@keyframes nadadeira-sup {
+    from {
+        transform: rotate(-2.5deg);
+    }
+
+    to {
+        transform: rotate(3deg);
+    }
+}
+
+@keyframes nadadeira-inf {
+    from {
+        transform: rotate(2.5deg);
+    }
+
+    to {
+        transform: rotate(-3deg);
+    }
+}
+
+@keyframes cauda-baleia {
+    from {
+        transform: scaleY(1);
+    }
+
+    to {
+        transform: scaleY(0.72);
+    }
 }
 
 /* Tubarão-azul em perfil — sobre */
@@ -358,6 +480,54 @@ main {
     right: -150px;
     bottom: 28px;
     width: 620px;
+}
+
+.criatura-tubarao svg {
+    animation: tubarao-cruzar 22s ease-in-out infinite alternate;
+}
+
+.tubarao-corpo {
+    transform-origin: 240px 150px;
+    animation: tubarao-ondular 3.2s ease-in-out infinite alternate;
+}
+
+.tubarao-peitoral {
+    transform-origin: 180px 184px;
+    animation: tubarao-peitoral 4s ease-in-out infinite alternate;
+}
+
+@keyframes tubarao-cruzar {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    50% {
+        transform: translate(-28px, -6px) rotate(-1deg);
+    }
+
+    100% {
+        transform: translate(-56px, 4px) rotate(0.6deg);
+    }
+}
+
+@keyframes tubarao-ondular {
+    from {
+        transform: skewY(-0.6deg);
+    }
+
+    to {
+        transform: skewY(0.6deg);
+    }
+}
+
+@keyframes tubarao-peitoral {
+    from {
+        transform: rotate(-3deg);
+    }
+
+    to {
+        transform: rotate(4deg);
+    }
 }
 
 /* Lula-gigante */
@@ -381,6 +551,48 @@ main {
     left: calc(var(--spine-x) - 60px);
     width: 54px;
     opacity: var(--criatura-opacidade);
+    transform-origin: top left;
+    animation: tentaculo-balancar 9s ease-in-out infinite alternate;
+}
+
+.lula-manto {
+    transform-origin: 200px 110px;
+    animation: lula-pulsar 4.8s ease-in-out infinite alternate;
+}
+
+.lula-bracos {
+    transform-origin: 410px 110px;
+    animation: lula-bracos 6.5s ease-in-out infinite alternate;
+}
+
+@keyframes lula-pulsar {
+    from {
+        transform: scale(1, 1);
+    }
+
+    to {
+        transform: scale(1.01, 0.92);
+    }
+}
+
+@keyframes lula-bracos {
+    from {
+        transform: rotate(-1.6deg);
+    }
+
+    to {
+        transform: rotate(1.6deg);
+    }
+}
+
+@keyframes tentaculo-balancar {
+    from {
+        transform: skewX(-0.35deg);
+    }
+
+    to {
+        transform: skewX(0.35deg);
+    }
 }
 
 .lula-tentaculo svg {
@@ -405,6 +617,62 @@ main {
 
 .criatura-dumbo svg {
     transform: rotate(-12deg);
+    animation: dumbo-flutuar 5.6s ease-in-out infinite alternate;
+}
+
+.dumbo-orelha-esq {
+    transform-origin: 78px 92px;
+    animation: dumbo-orelha-esq 2.8s ease-in-out infinite alternate;
+}
+
+.dumbo-orelha-dir {
+    transform-origin: 162px 92px;
+    animation: dumbo-orelha-dir 2.8s ease-in-out infinite alternate;
+}
+
+.dumbo-membrana {
+    transform-origin: 120px 124px;
+    animation: dumbo-membrana 2.8s ease-in-out infinite alternate;
+}
+
+@keyframes dumbo-flutuar {
+    from {
+        transform: rotate(-12deg) translateY(0);
+    }
+
+    to {
+        transform: rotate(-8deg) translateY(-12px);
+    }
+}
+
+@keyframes dumbo-orelha-esq {
+    from {
+        transform: rotate(10deg);
+    }
+
+    to {
+        transform: rotate(-16deg);
+    }
+}
+
+@keyframes dumbo-orelha-dir {
+    from {
+        transform: rotate(-10deg);
+    }
+
+    to {
+        transform: rotate(16deg);
+    }
+}
+
+@keyframes dumbo-membrana {
+    from {
+        transform: scale(1, 1);
+    }
+
+    to {
+        transform: scale(1.06, 0.88);
+    }
 }
 
 /* Água-viva bioluminescente  */
@@ -421,6 +689,66 @@ main {
     opacity: 0.9;
 }
 
+.criatura-agua-viva svg {
+    animation: agua-viva-subir 8.4s ease-in-out infinite alternate;
+}
+
+.agua-viva-sino {
+    transform-origin: 130px 90px;
+    animation: agua-viva-pulsar 4.2s ease-in-out infinite;
+}
+
+.agua-viva-bracos {
+    transform-origin: 130px 138px;
+    animation: agua-viva-bracos 7s ease-in-out infinite alternate;
+}
+
+.agua-viva-tentaculos {
+    transform-origin: 130px 136px;
+    animation: agua-viva-tentaculos 9s ease-in-out infinite alternate;
+}
+
+@keyframes agua-viva-subir {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-22px);
+    }
+}
+
+@keyframes agua-viva-pulsar {
+    0%,
+    100% {
+        transform: scale(1, 1);
+    }
+
+    35% {
+        transform: scale(0.9, 1.05);
+    }
+}
+
+@keyframes agua-viva-bracos {
+    from {
+        transform: skewX(-4deg);
+    }
+
+    to {
+        transform: skewX(4deg);
+    }
+}
+
+@keyframes agua-viva-tentaculos {
+    from {
+        transform: skewX(5deg);
+    }
+
+    to {
+        transform: skewX(-5deg);
+    }
+}
+
 /* --- NEVE MARINHA --- */
 .neve-marinha {
     position: fixed;
@@ -435,10 +763,6 @@ main {
 body[data-zona="abissal"] .neve-marinha,
 body[data-zona="hadal"] .neve-marinha {
     opacity: 0.22;
-}
-
-body.light-theme .neve-marinha {
-    display: none;
 }
 
 .neve-marinha::before,
@@ -904,5 +1228,14 @@ body.light-theme .neve-marinha {
     .criatura {
         transform: none;
         will-change: auto;
+    }
+
+    .zona::before,
+    .superficie,
+    .lula-tentaculo,
+    .criatura svg,
+    .criatura svg g,
+    .criatura svg path {
+        animation: none !important;
     }
 }

@@ -58,40 +58,6 @@
     color-scheme: dark;
 }
 
-/* --- TEMA CLARO — CARTA NÁUTICA --- */
-body.light-theme {
-    --mar-superficie: #ECE8DE;
-    --mar-0: #ECE8DE;
-    --mar-1: #ECE8DE;
-    --mar-2: #ECE8DE;
-    --mar-2b: #ECE8DE;
-    --mar-3: #ECE8DE;
-    --abismo: #ECE8DE;
-
-    --texto: #0F2A3D;
-    --texto-2: #3B5163;
-    --texto-3: #51636E;
-
-    --linha: rgba(15, 42, 61, 0.14);
-    --linha-forte: rgba(15, 42, 61, 0.28);
-
-    --biolum: #1F6F86;
-    --mar-acento: #1F6F86;
-    --roxo-discreto: #5E4AA3;
-
-    --painel: #ECE8DE;
-    --nav-fundo: rgba(236, 232, 222, 0.88);
-    --texto-botao: #ECE8DE;
-    --botao-hover-fundo: #0F2A3D;
-    --criatura-cor: #0F2A3D;
-    --criatura-opacidade: 0.30;
-    --silhueta-cor: #0F2A3D;
-    --silhueta-opacidade: 0;
-    --raio-luz: rgba(15, 42, 61, 0);
-
-    color-scheme: light;
-}
-
 /* --- RESET --- */
 *,
 *::before,
@@ -205,10 +171,6 @@ strong {
 ::selection {
     background: var(--roxo-discreto);
     color: #02060C;
-}
-
-body.light-theme ::selection {
-    color: #ECE8DE;
 }
 
 /* --- FOCO --- */
